@@ -1,0 +1,21 @@
+{
+  "name": "bloom-games",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Bloom Games – a small store of 9 garden games for Android, iPhone, web and Windows",
+  "scripts": {
+    "sync": "cap sync",
+    "icons": "capacitor-assets generate --android --ios --iconBackgroundColor '#f6f1e7' --splashBackgroundColor '#f6f1e7'",
+    "android:debug": "cap sync android && cd android && ./gradlew assembleDebug",
+    "android:bundle": "cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.0"
+  }
+}
