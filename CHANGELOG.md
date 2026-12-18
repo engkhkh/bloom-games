@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 – 18 Dec 2026
+- Bloom Merge card now says 80 levels (World 8 is out).
+- Google Play store kit in `marketing/`: listing text in English and Arabic (lengths checked), 8 screenshots at 1080×1920, a 1024×500 feature graphic and a 512×512 icon.
+
 ## 1.1.1 – 18 Dec 2026
 - 📤 Share your score from the game-over card (share sheet on phones, copy on desktop).
 - Web version live on GitHub Pages.

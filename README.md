@@ -25,6 +25,7 @@ web/          the games (one index.html, no build step), privacy.html, offline f
 android/      Android Studio project (Capacitor)
 ios/          Xcode project (Capacitor)
 desktop/      Windows app: WPF + WebView2, targets .NET 8 and .NET Framework 4.8
+marketing/    Google Play kit: listing text (EN/AR), screenshots, feature graphic, icon
 assets/       icon and splash sources (run `npm run icons` after changing them)
 .github/      CI: builds everything on every push to main
 ```
@@ -58,6 +59,7 @@ Push a tag such as `v1.0.0` to get a GitHub Release with all files.
    `ANDROID_KEYSTORE_BASE64` (the output of `base64 -w0 bloom-games.jks`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`bloomgames`), `ANDROID_KEY_PASSWORD`.
 3. Push to main, download `bloom-games-play.aab` from the run.
 4. Play Console → Create app → package name `com.bloomgames.app` → upload the .aab to a testing track.
+   Copy the store text from `marketing/google-play-listing.md` and upload the pictures from `marketing/`.
 5. Privacy policy URL: `https://<your-user>.github.io/bloom-games/privacy.html`. Data safety: no data collected. Ads: none.
    Content rating: everyone. Use a title that is different from the short description (this caused the Bloom Merge rejection).
 6. Personal Google Play developer accounts made after November 2023 must run a closed test with at least 12 testers for 14 days before going to production.
