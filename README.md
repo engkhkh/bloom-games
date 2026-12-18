@@ -1,6 +1,8 @@
 # Bloom Games 🌸
 
-A small game store with 9 garden-themed games. The same code runs on the web, Android, iPhone/iPad and Windows.
+A small game store with 9 garden-themed games.
+
+**Play now:** https://engkhkh.github.io/bloom-games/ The same code runs on the web, Android, iPhone/iPad and Windows.
 
 | Game | Type | Score |
 |---|---|---|

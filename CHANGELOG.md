@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 18 Dec 2026
+- 📤 Share your score from the game-over card (share sheet on phones, copy on desktop).
+- Web version live on GitHub Pages.
+- Android: fixed the build (version code).
+
 ## 1.1.0 – 18 Dec 2026
 - New games: 🐹 Mole Patch (30-second whack-a-mole) and 🌺 Four in a Row against the computer. 9 games in total.
 - Sound effects and vibration, each with an on/off switch in ⚙️ Settings.

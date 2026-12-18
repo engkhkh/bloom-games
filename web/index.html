@@ -162,7 +162,7 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
 /* ---------- text ---------- */
 const T={
 en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play:'Play',all:'All games',best:'Best',score:'Score',moves:'Moves',time:'Time',wins:'Wins',
- over:'Game over',again:'Play again',won:'You won!',newbest:'New best!',lang:'عربي',foot:'Made with 🌸 · Works offline · No accounts, no ads',
+ over:'Game over',again:'Play again',share:'Share',copied:'Copied!',shareText:(g,l,v)=>`I got ${l} ${v} in ${g} on Bloom Games 🌸`,won:'You won!',newbest:'New best!',lang:'عربي',foot:'Made with 🌸 · Works offline · No accounts, no ads',
  bm_name:'Bloom Merge',bm_desc:'Merge seeds into flowers across 70 garden levels.',bm_cat:'Puzzle',bm_off:'Bloom Merge needs an internet connection.',open:'Open in browser',
  snake_name:'Garden Snake',snake_desc:'Arcade',g2048_name:'Petal 2048',g2048_desc:'Puzzle',mem_name:'Flower Pairs',mem_desc:'Memory',
  ttt_name:'Bee Tac Toe',ttt_desc:'Board',ms_name:'Mole Sweeper',ms_desc:'Logic',fl_name:'Flappy Bee',fl_desc:'Arcade',
@@ -173,7 +173,7 @@ en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play
  cat_all:'All',cat_arcade:'Arcade',cat_puzzle:'Puzzle',cat_board:'Board',cat_brain:'Brain',isnew:'New',
  settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
 ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
- over:'انتهت اللعبة',again:'العب مرة أخرى',won:'فزت!',newbest:'رقم قياسي جديد!',lang:'English',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
+ over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'English',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
  bm_name:'حديقة الدمج',bm_desc:'ادمج البذور لتصبح أزهارًا في ٧٠ مرحلة.',bm_cat:'ألغاز',bm_off:'حديقة الدمج تحتاج اتصالًا بالإنترنت.',open:'افتح في المتصفح',
  snake_name:'ثعبان الحديقة',snake_desc:'أركيد',g2048_name:'بتلات ٢٠٤٨',g2048_desc:'ألغاز',mem_name:'أزواج الزهور',mem_desc:'ذاكرة',
  ttt_name:'إكس أو النحلة',ttt_desc:'لوحية',ms_name:'كاشف الخُلد',ms_desc:'منطق',fl_name:'النحلة الطائرة',fl_desc:'أركيد',
@@ -418,7 +418,7 @@ function bloomMerge(st){
 }
 
 /* ---------- shell ---------- */
-let cur=null,inst=null,ctrl=null;
+let cur=null,inst=null,ctrl=null;const SITE='https://engkhkh.github.io/bloom-games/';
 function fmtBest(gm){const v=bestMem[gm.id];return v==null?'–':gm.label==='time'?v+'s':v}
 function renderStore(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
@@ -439,7 +439,11 @@ const api={
   if(!cur.lower&&api._nb)nb=true;api._nb=false;$('#best').textContent=fmtBest(cur);sfx(nb||title===t('won')?'win':'over');
   const ov=el('div','ov on',$('#stage')),bx=el('div','box',ov);el('h2','',bx,title||t('over'));
   if(v!=null)el('p','',bx,`${t(cur.label)}: ${cur.label==='time'?v+'s':v}`);if(nb)el('p','nb',bx,t('newbest'));
-  const b=el('button','pill',bx,t('again'));b.onclick=()=>{ov.remove();inst.restart()}},
+  const b=el('button','pill',bx,t('again'));b.onclick=()=>{ov.remove();inst.restart()};
+  if(v!=null){const sb=el('button','btn alt',bx,'📤 '+t('share'));sb.style.cssText='display:block;margin:10px auto 0';
+   sb.onclick=async()=>{const txt=t('shareText')(t(cur.id+'_name'),t(cur.label),cur.label==='time'?v+'s':v)+'\n'+SITE;
+    try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(txt);sb.textContent='✓ '+t('copied')}catch(e){}}}},
  toast(s){const d=el('div','msg',$('#stage'),s);d.style.cssText='position:absolute;top:14px;left:0;right:0;z-index:4';setTimeout(()=>d.remove(),1600)}
 };
 function open(id,push=true){
