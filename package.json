@@ -1,6 +1,6 @@
 {
   "name": "bloom-games",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
   "description": "Bloom Games – a small store of 9 garden games for Android, iPhone, web and Windows",
   "scripts": {

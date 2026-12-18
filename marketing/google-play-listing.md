@@ -24,7 +24,7 @@ Bloom Games: 9 Garden Games
 Snake, 2048, Four in a Row, Minesweeper and more. Free, no ads, works offline.
 ```
 
-### Full description (1227/4000)
+### Full description (1252/4000)
 
 ```
 Bloom Games is a cosy little arcade of 9 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
@@ -46,6 +46,7 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
+• 12 trophies to collect
 • Share your score with friends
 • Games pause when you leave the app
 
@@ -69,7 +70,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 الثعبان و2048 وأربعة في صف وكاشف الألغام. مجانية بلا إعلانات وتعمل بلا إنترنت.
 ```
 
-### Full description (1114/4000)
+### Full description (1133/4000)
 
 ```
 ألعاب بلوم مجموعة لطيفة من 9 ألعاب بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
@@ -91,6 +92,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
+• 12 كأسًا لتجمعها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق
 

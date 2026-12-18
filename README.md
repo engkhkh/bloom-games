@@ -16,7 +16,7 @@ A small game store with 9 garden-themed games.
 | 🐝 Flappy Bee | Arcade | Gaps passed |
 | 🌷 Bloom Merge | Puzzle (opens the live site) | – |
 
-English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
+English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters, 12 trophies. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
 
 ## Folders
 
@@ -25,7 +25,8 @@ web/          the games (one index.html, no build step), privacy.html, offline f
 android/      Android Studio project (Capacitor)
 ios/          Xcode project (Capacitor)
 desktop/      Windows app: WPF + WebView2, targets .NET 8 and .NET Framework 4.8
-marketing/    Google Play kit: listing text (EN/AR), screenshots, feature graphic, icon
+marketing/    store kits: Google Play and App Store listing text (EN/AR), screenshots, feature graphic, icon.
+              Remake the screenshots with `python marketing/make_screenshots.py`
 assets/       icon and splash sources (run `npm run icons` after changing them)
 .github/      CI: builds everything on every push to main
 ```
@@ -71,7 +72,8 @@ You need a Mac with Xcode and an Apple Developer account ($99/year).
 1. `npm ci && npx cap sync ios && npx cap open ios`
 2. In Xcode: App target → Signing & Capabilities → pick your Team. Bundle ID: `com.bloomgames.app`.
 3. Product → Archive → Distribute App → App Store Connect → Upload.
-4. In App Store Connect: create the app, add screenshots (6.9" and 13" iPad), privacy URL, "Data Not Collected", then submit for review.
+4. In App Store Connect: create the app (copy the text from `marketing/app-store-listing.md`,
+   screenshots from `marketing/app-store/`), add screenshots (6.9" and 13" iPad), privacy URL, "Data Not Collected", then submit for review.
    - Apple rejects apps that are only a website in a wrapper (guideline 4.2). Bloom Games is fine because 6 of the 7 games run offline inside the app; keep it that way.
 
 ## Publish for Windows
@@ -87,4 +89,5 @@ You need a Mac with Xcode and an Apple Developer account ($99/year).
 2. Add `{id:'mygame', icon:'🎯', bg:'#…', label:'score', make:mygame}` to `GAMES`.
 3. Give it a `cat` (`arcade`, `puzzle`, `board`, `brain`) and add `mygame_name` to both `T.en` and `T.ar`.
 4. Use `api.sfx('tap'|'flip'|'bad'|'boom'|'flap')` for sounds; scores and game over play their own.
-5. When you release a new web version, bump `CACHE` in `web/sw.js`.
+5. Add any trophies for it to `TROPHIES` and unlock them with `api.trophy('id')`.
+6. When you release a new web version, bump `CACHE` in `web/sw.js`.

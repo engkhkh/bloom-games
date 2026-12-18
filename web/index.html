@@ -20,11 +20,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .view.on{display:flex}
 /* store */
 #store{overflow-y:auto}
-.top{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 16px) 20px 6px;max-width:960px;width:100%;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 16px) 20px 6px;max-width:960px;width:100%;margin:0 auto}
 .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f6a3b8,#d9466f);display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
-.top h1{font-size:22px;margin:0;letter-spacing:-.01em}
-.top p{margin:2px 0 0;color:var(--muted);font-size:13px}
-.lang{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.top>div:nth-child(2){min-width:0;flex:1}
+.top h1{font-size:22px;margin:0;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top p{margin:2px 0 0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{flex:none}
+@media(max-width:420px){.top{padding-inline:14px}.top h1{font-size:19px}.top p{font-size:12px}.logo{width:36px;height:36px;font-size:20px;border-radius:10px}.lang{padding:6px 11px;font-size:13px}#tro,#gear{width:36px;height:36px;padding:0;display:grid;place-items:center;font-size:15px}.top{gap:6px}.lang{padding:6px 9px}}
+.lang{flex:none;margin-inline-start:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 main{max-width:960px;width:100%;margin:0 auto;padding:10px 20px calc(env(safe-area-inset-bottom) + 28px)}
 .feat{position:relative;overflow:hidden;border-radius:22px;padding:22px;color:#fff;background:linear-gradient(140deg,#4e9a5a 0%,#2f6f3e 55%,#24552f 100%);box-shadow:var(--shadow);display:flex;gap:18px;align-items:center;min-height:150px}
 .feat .big{font-size:64px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
@@ -61,7 +64,16 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .ov p{margin:4px 0;color:var(--muted)}
 .ov .nb{color:var(--accent);font-weight:700}
 .ov .pill{background:var(--green);color:#fff;margin-top:14px}
-#gear{margin-inline-start:auto;padding:7px 11px}#lang{margin-inline-start:0}
+#tro{margin-inline-start:auto;padding:7px 10px}#gear{margin-inline-start:0;padding:7px 10px}#lang{margin-inline-start:0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;max-height:min(60vh,520px);overflow-y:auto;margin:10px 0 0;padding:2px}
+.tro{border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:var(--bg)}
+.tro i{display:block;font-style:normal;font-size:34px;line-height:1.2}
+.tro b{display:block;font-size:13px;margin-top:4px}
+.tro span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.tro.off i{filter:grayscale(1);opacity:.35}.tro.off b{color:var(--muted)}
+.sheet h2 small{font-size:14px;color:var(--muted);font-weight:600;margin-inline-start:6px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-200%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:30;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600}
 .chips button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -114,6 +126,14 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .mode button{border-radius:999px;padding:8px 16px;font-weight:700;background:var(--chip)}
 .mode button.sel{background:var(--ink);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:820px) and (min-height:820px){
+ .top{max-width:1180px}.top h1{font-size:30px}.top p{font-size:16px}.logo{width:56px;height:56px;font-size:32px;border-radius:16px}
+ main{max-width:1180px}.feat{min-height:220px;padding:34px}.feat .big{font-size:96px}.feat h2{font-size:34px}.feat p{font-size:18px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.card{padding:18px}.icon{width:84px;height:84px;font-size:46px;border-radius:22px}
+ .card b{font-size:18px}.card span{font-size:14px}.card .get{font-size:15px;padding:7px 18px}h3.sec{font-size:21px}.chips button{font-size:16px;padding:9px 18px}
+ .bar .t{font-size:20px}.stat b{font-size:20px}.msg{font-size:22px}.small{font-size:16px}
+ .sheet{align-items:center}.sheet .box{width:min(680px,100%);padding:28px 30px}.sheet h2{font-size:26px}.tgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-height:none}.tro i{font-size:46px}.tro b{font-size:16px}.tro span{font-size:13px}.sw{font-size:18px}
+}
 iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
 </style>
 </head>
@@ -122,6 +142,7 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
   <div class="top">
     <div class="logo">🌸</div>
     <div><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <button class="lang" id="tro" aria-label="Trophies">🏆</button>
     <button class="lang" id="gear" aria-label="Settings">⚙️</button>
     <button class="lang" id="lang"></button>
   </div>
@@ -145,6 +166,13 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
   <div class="sw"><span data-t="theme"></span><div class="seg" id="s_theme"><button data-v="auto" data-t="auto"></button><button data-v="light" data-t="light"></button><button data-v="dark" data-t="dark"></button></div></div>
   <button class="pill" id="s_done" data-t="done"></button>
 </div></div>
+
+<div class="sheet" id="tsheet"><div class="box" role="dialog" aria-modal="true">
+  <h2><span data-t="trophies"></span><small id="tcount"></small></h2>
+  <div class="tgrid" id="tgrid"></div>
+  <button class="pill" id="t_done" data-t="done"></button>
+</div></div>
+<div class="toast" id="toast"></div>
 
 <section id="play" class="view">
   <div class="bar">
@@ -171,9 +199,9 @@ en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play
  tap:'Tap, click or press Space',start:'Tap to start',pairs:'Find all 8 pairs',
  mole_name:'Mole Patch',four_name:'Four in a Row',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
  cat_all:'All',cat_arcade:'Arcade',cat_puzzle:'Puzzle',cat_board:'Board',cat_brain:'Brain',isnew:'New',
- settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
+ trophies:'Trophies',unlocked:'Trophy unlocked',settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
 ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
- over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'English',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
+ over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'EN',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
  bm_name:'حديقة الدمج',bm_desc:'ادمج البذور لتصبح أزهارًا في ٨٠ مرحلة.',bm_cat:'ألغاز',bm_off:'حديقة الدمج تحتاج اتصالًا بالإنترنت.',open:'افتح في المتصفح',
  snake_name:'ثعبان الحديقة',snake_desc:'أركيد',g2048_name:'بتلات ٢٠٤٨',g2048_desc:'ألغاز',mem_name:'أزواج الزهور',mem_desc:'ذاكرة',
  ttt_name:'إكس أو النحلة',ttt_desc:'لوحية',ms_name:'كاشف الخُلد',ms_desc:'منطق',fl_name:'النحلة الطائرة',fl_desc:'أركيد',
@@ -182,7 +210,7 @@ ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إ�
  tap:'المس الشاشة أو اضغط المسافة',start:'المس للبدء',pairs:'اعثر على ٨ أزواج',
  mole_name:'حقل الخُلد',four_name:'أربعة في صف',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
  cat_all:'الكل',cat_arcade:'أركيد',cat_puzzle:'ألغاز',cat_board:'لوحية',cat_brain:'ذكاء',isnew:'جديد',
- settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
+ trophies:'الكؤوس',unlocked:'حصلت على كأس',settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
 let lang='en';
 try{lang=localStorage.getItem('bg.lang')||((navigator.language||'').startsWith('ar')?'ar':'en')}catch(e){}
 const t=k=>T[lang][k]??T.en[k]??k;
@@ -223,7 +251,38 @@ function onSwipe(el,cb,sig){let sx=0,sy=0,down=false;
   cb(Math.abs(dx)>Math.abs(dy)?{x:Math.sign(dx),y:0}:{x:0,y:Math.sign(dy)})},{signal:sig})}
 function mkCanvas(parent,w,h){const c=document.createElement('canvas'),r=devicePixelRatio||1;c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.width=w+'px';c.style.height=h+'px';parent.appendChild(c);const g=c.getContext('2d');g.scale(r,r);return[c,g]}
 function el(tag,cls,parent,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
+const BIG=()=>Math.min(innerWidth,innerHeight)>=820?1.55:1;
 function stageSize(){const s=$('#stage');return{w:s.clientWidth-20,h:s.clientHeight-20}}
+
+/* ---------- trophies ---------- */
+const TROPHIES=[
+ ['first','🌱','First sprout','Play any game','أول برعم','العب أي لعبة'],
+ ['all','🧺','Garden tour','Play all 8 games','جولة في الحديقة','العب الألعاب الثماني'],
+ ['snake20','🐍','Long snake','Score 20 in Garden Snake','ثعبان طويل','20 نقطة في ثعبان الحديقة'],
+ ['t512','🌼','Big bloom','Make a 512 petal in Petal 2048','زهرة كبيرة','اصنع بتلة 512 في بتلات 2048'],
+ ['mem14','🧠','Sharp memory','Clear Flower Pairs in 14 moves or fewer','ذاكرة قوية','أنهِ أزواج الزهور في 14 حركة أو أقل'],
+ ['ttt','🌻','Beat the flower','Win a round of Bee Tac Toe','تغلبت على الزهرة','افز بجولة في إكس أو النحلة'],
+ ['four','🌺','Four in bloom','Win a round of Four in a Row','أربع زهور','افز بجولة في أربعة في صف'],
+ ['ms','🕳️','Mole finder','Clear Mole Sweeper','كاشف ماهر','أنهِ كاشف الخُلد'],
+ ['ms60','⚡','Quick digger','Clear Mole Sweeper in under 60 s','حفّار سريع','أنهِ كاشف الخُلد في أقل من 60 ثانية'],
+ ['mole30','🐹','Mole master','Score 30 in Mole Patch','سيد الخُلد','30 نقطة في حقل الخُلد'],
+ ['fl10','🐝','High flyer','Score 10 in Flappy Bee','طيران عالٍ','10 نقاط في النحلة الطائرة'],
+ ['share','📤','Show-off','Share a score','افتخر','شارك نتيجتك']];
+let won={},played=[];
+try{won=JSON.parse(localStorage.getItem('bg.tro')||'{}');played=JSON.parse(localStorage.getItem('bg.played')||'[]')}catch(e){}
+let toastT=null;
+function unlock(id){if(won[id])return;const tr=TROPHIES.find(x=>x[0]===id);if(!tr)return;won[id]=Date.now();
+ try{localStorage.setItem('bg.tro',JSON.stringify(won))}catch(e){}
+ const el=document.getElementById('toast');el.textContent=`${tr[1]} ${t('unlocked')}: ${lang==='ar'?tr[4]:tr[2]}`;el.classList.add('on');
+ setTimeout(()=>sfx('win'),150);clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+function markPlayed(id){unlock('first');if(id==='bm'||played.includes(id))return;played.push(id);
+ try{localStorage.setItem('bg.played',JSON.stringify(played))}catch(e){}
+ if(GAMES.filter(g=>g.id!=='bm').every(g=>played.includes(g.id)))unlock('all')}
+function renderTrophies(){const g=document.getElementById('tgrid');g.innerHTML='';
+ TROPHIES.forEach(([id,ic,en,ed,ar,ad])=>{const c=document.createElement('div');c.className='tro'+(won[id]?'':' off');
+  const i=document.createElement('i');i.textContent=ic;const b=document.createElement('b');b.textContent=lang==='ar'?ar:en;
+  const sp=document.createElement('span');sp.textContent=lang==='ar'?ad:ed;c.append(i,b,sp);g.appendChild(c)});
+ document.getElementById('tcount').textContent=`${Object.keys(won).filter(k=>TROPHIES.some(x=>x[0]===k)).length}/${TROPHIES.length}`}
 
 /* ---------- games ---------- */
 const GAMES=[
@@ -257,7 +316,7 @@ function snake(st,api,sig){
 }
 
 function g2048(st,api,sig){
- const{w,h}=stageSize(),size=Math.min(w,h-30,460),box=el('div','g48',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('swipe'));
+ const{w,h}=stageSize(),size=Math.min(w,h-30,460*BIG()),box=el('div','g48',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('swipe'));
  const COL={2:['#f3e7cf','#5a4d3a'],4:['#f1dcb6','#5a4d3a'],8:['#f6b27a','#fff'],16:['#f39563','#fff'],32:['#ef7a5d','#fff'],64:['#e85a45','#fff'],128:['#edd073','#fff'],256:['#eccb60','#fff'],512:['#ebc650','#fff'],1024:['#e7bf3e','#fff'],2048:['#d9466f','#fff']};
  const cells=[...Array(16)].map(()=>el('div','',box));let b,score,won;
  function add(){const e=b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length){const i=e[rnd(e.length)];b[i]=Math.random()<.9?2:4;return i}return-1}
@@ -269,6 +328,7 @@ function g2048(st,api,sig){
    const v=idx.map(k=>b[k]).filter(Boolean),out=[];for(let k=0;k<v.length;k++){if(v[k]===v[k+1]){out.push(v[k]*2);gain+=v[k]*2;merged.add(idx[out.length-1]);k++}else out.push(v[k])}
    while(out.length<4)out.push(0);idx.forEach((k,j)=>{if(b[k]!==out[j])moved=true;b[k]=out[j]})}
   if(!moved)return;score+=gain;api.score(score);const n=add();render(n,merged);
+  if(Math.max(...b)>=512)api.trophy('t512');
   if(!won&&b.includes(2048)){won=true;api.toast(t('won'))}
   if(!canMove())setTimeout(()=>api.over(score),250)}
  function reset(){b=Array(16).fill(0);score=0;won=false;api.score(0);add();add();render(-1,new Set())}
@@ -276,7 +336,7 @@ function g2048(st,api,sig){
 }
 
 function memory(st,api,sig){
- const{w,h}=stageSize(),size=Math.min(w,h-40,460),box=el('div','mem',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('pairs'));
+ const{w,h}=stageSize(),size=Math.min(w,h-40,460*BIG()),box=el('div','mem',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('pairs'));
  const E=['🌸','🌻','🌷','🍄','🐝','🦋','🐞','🌵'];let deck,open,lock,moves,found,btns=[];
  function reset(){box.innerHTML='';deck=shuffle([...E,...E]);open=[];lock=false;moves=0;found=0;api.score(0);
   btns=deck.map((e,i)=>{const bt=el('button','',box);bt.style.fontSize=size/4*.45+'px';bt.onclick=()=>flip(i);return bt})}
@@ -288,7 +348,7 @@ function memory(st,api,sig){
 }
 
 function ttt(st,api,sig){
- const{w,h}=stageSize(),size=Math.min(w,h-110,420),msg=el('div','msg',st),box=el('div','ttt',st);box.style.width=size+'px';
+ const{w,h}=stageSize(),size=Math.min(w,h-110,420*BIG()),msg=el('div','msg',st),box=el('div','ttt',st);box.style.width=size+'px';
  const tally=el('div','small',st),nb=el('button','btn',st,t('next'));
  const P='🐝',A='🌻',L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
  let b,busy,done,W=0,D=0,Lo=0,first=true,timer;const cells=[...Array(9)].map((_,i)=>{const c=el('button','',box);c.onclick=()=>play(i);return c});
@@ -309,7 +369,7 @@ function ttt(st,api,sig){
 }
 
 function mines(st,api,sig){
- const N=9,M=10,{w,h}=stageSize(),size=Math.min(w,h-100,460),mode=el('div','mode',st),box=el('div','ms',st);el('div','small',st,t('mshint'));
+ const N=9,M=10,{w,h}=stageSize(),size=Math.min(w,h-100,460*BIG()),mode=el('div','mode',st),box=el('div','ms',st);el('div','small',st,t('mshint'));
  box.style.width=box.style.height=size+'px';box.style.gridTemplateColumns=`repeat(${N},1fr)`;
  const bd=el('button','sel',mode,t('dig')),bf=el('button','',mode,t('flag'));let flagMode=false;
  bd.onclick=()=>{flagMode=false;bd.classList.add('sel');bf.classList.remove('sel')};bf.onclick=()=>{flagMode=true;bf.classList.add('sel');bd.classList.remove('sel')};
@@ -334,7 +394,7 @@ function mines(st,api,sig){
 }
 
 function flappy(st,api,sig){
- const{w,h}=stageSize(),W=Math.min(w,420),H=Math.min(h-28,640),[cv,g]=mkCanvas(st,W,H);el('div','small',st,t('tap'));
+ const{w,h}=stageSize(),W=Math.min(w,420*BIG()),H=Math.min(h-28,640*BIG()),[cv,g]=mkCanvas(st,W,H);el('div','small',st,t('tap'));
  const GAP=Math.max(140,H*.27),PW=56,SP=2.6,GR=.42,FL=-7.4,GROUND=40;
  let bee,pipes,score,state,raf,last,dist;
  function reset(){bee={x:W*.28,y:H*.42,v:0};pipes=[];score=0;dist=0;state='ready';api.score(0);last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
@@ -361,7 +421,7 @@ function flappy(st,api,sig){
 }
 
 function mole(st,api,sig){
- const{w,h}=stageSize(),size=Math.min(w,h-70,440),msg=el('div','msg',st),box=el('div','mole',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('molehint'));
+ const{w,h}=stageSize(),size=Math.min(w,h-70,440*BIG()),msg=el('div','msg',st),box=el('div','mole',st);box.style.width=box.style.height=size+'px';el('div','small',st,t('molehint'));
  const holes=[...Array(9)].map((_,i)=>{const b=el('button','',box);b.style.fontSize=size/3*.42+'px';b.addEventListener('pointerdown',e=>{e.preventDefault();hit(i)});return b});
  let score,left,tick,spawnT,alive,state;
  const show=i=>{const s=state[i];holes[i].textContent=s?s.k:'';holes[i].classList.toggle('up',!!s)};
@@ -380,7 +440,7 @@ function mole(st,api,sig){
 }
 
 function four(st,api,sig){
- const R=6,C=7,{w,h}=stageSize(),cw=Math.floor(Math.min((w-16)/C,(h-130)/R,66)),msg=el('div','msg',st),box=el('div','c4',st);box.style.width=cw*C+'px';
+ const R=6,C=7,{w,h}=stageSize(),cw=Math.floor(Math.min((w-16)/C,(h-130)/R,66*BIG())),msg=el('div','msg',st),box=el('div','c4',st);box.style.width=cw*C+'px';
  const tally=el('div','small',st),nb=el('button','btn',st,t('next'));
  const cells=[...Array(R*C)].map((_,i)=>{const b=el('button','',box);b.style.fontSize=cw*.58+'px';b.onclick=()=>play(i%C);return b});
  const LN=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){const er=r+3*dr,ec=c+3*dc;if(er<0||er>=R||ec<0||ec>=C)continue;LN.push([0,1,2,3].map(k=>(r+k*dr)*C+c+k*dc))}
@@ -432,22 +492,26 @@ function renderStore(){
 }
 const api={
  sfx,
- score(v){$('#score').textContent=cur.label==='time'?v+'s':v;if(!cur.lower&&v>(api._last||0))sfx('score');api._last=v;
+ trophy:unlock,
+ score(v){
+  const S={snake:['snake20',20],mole:['mole30',30],fl:['fl10',10],ttt:['ttt',1],four:['four',1]}[cur.id];if(S&&v>=S[1])unlock(S[0]);$('#score').textContent=cur.label==='time'?v+'s':v;if(!cur.lower&&v>(api._last||0))sfx('score');api._last=v;
   if(!cur.lower&&v>0&&(bestMem[cur.id]==null||v>bestMem[cur.id])){bestMem[cur.id]=v;saveBest();$('#best').textContent=fmtBest(cur);api._nb=true}},
  over(v,title){let nb=false;
   if(cur.lower&&v!=null&&(bestMem[cur.id]==null||v<bestMem[cur.id])){bestMem[cur.id]=v;saveBest();nb=true}
+  if(cur.id==='ms'&&v!=null){unlock('ms');if(v<60)unlock('ms60')}
+  if(cur.id==='mem'&&v!=null&&v<=14)unlock('mem14');
   if(!cur.lower&&api._nb)nb=true;api._nb=false;$('#best').textContent=fmtBest(cur);sfx(nb||title===t('won')?'win':'over');
   const ov=el('div','ov on',$('#stage')),bx=el('div','box',ov);el('h2','',bx,title||t('over'));
   if(v!=null)el('p','',bx,`${t(cur.label)}: ${cur.label==='time'?v+'s':v}`);if(nb)el('p','nb',bx,t('newbest'));
   const b=el('button','pill',bx,t('again'));b.onclick=()=>{ov.remove();inst.restart()};
   if(v!=null){const sb=el('button','btn alt',bx,'📤 '+t('share'));sb.style.cssText='display:block;margin:10px auto 0';
    sb.onclick=async()=>{const txt=t('shareText')(t(cur.id+'_name'),t(cur.label),cur.label==='time'?v+'s':v)+'\n'+SITE;
-    try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
-    try{await navigator.clipboard.writeText(txt);sb.textContent='✓ '+t('copied')}catch(e){}}}},
+    try{if(navigator.share){await navigator.share({text:txt});unlock('share');return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(txt);sb.textContent='✓ '+t('copied');unlock('share')}catch(e){}}}},
  toast(s){const d=el('div','msg',$('#stage'),s);d.style.cssText='position:absolute;top:14px;left:0;right:0;z-index:4';setTimeout(()=>d.remove(),1600)}
 };
 function open(id,push=true){
- close(false);cur=GAMES.find(g=>g.id===id);api._nb=false;api._last=0;
+ close(false);cur=GAMES.find(g=>g.id===id);markPlayed(id);api._nb=false;api._last=0;
  $('#store').classList.remove('on');$('#play').classList.add('on');
  $('#gname').textContent=cur.icon+' '+t(id+'_name');$('#slabel').textContent=t(cur.label||'score');$('#score').textContent=cur.label==='time'?'0s':'0';
  $('#best').textContent=fmtBest(cur);$('#sbox').style.display=$('#bbox').style.display=cur.noscore?'none':'';
@@ -463,6 +527,9 @@ $('#restart').onclick=()=>{if(!inst)return;$('#stage').querySelectorAll('.ov').f
 $('#feat').onclick=()=>open('bm');
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('bg.lang',lang)}catch(e){}renderStore()};
 function syncSet(){$('#s_sound').checked=set.sound;$('#s_vibe').checked=set.vibe;document.querySelectorAll('#s_theme button').forEach(b=>b.classList.toggle('sel',b.dataset.v===set.theme))}
+$('#tro').onclick=()=>{renderTrophies();$('#tsheet').classList.add('on')};
+$('#t_done').onclick=()=>$('#tsheet').classList.remove('on');
+$('#tsheet').onclick=e=>{if(e.target.id==='tsheet')$('#tsheet').classList.remove('on')};
 $('#gear').onclick=()=>{syncSet();$('#sheet').classList.add('on')};
 $('#s_done').onclick=()=>$('#sheet').classList.remove('on');
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
@@ -470,7 +537,7 @@ $('#s_sound').onchange=e=>{set.sound=e.target.checked;saveSet();sfx('tap')};
 $('#s_vibe').onchange=e=>{set.vibe=e.target.checked;saveSet();sfx('bad')};
 document.querySelectorAll('#s_theme button').forEach(b=>b.onclick=()=>{set.theme=b.dataset.v;saveSet();applyTheme();syncSet()});
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))$('#sheet').classList.remove('on');else if(cur)$('#back').click()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#tsheet').classList.contains('on'))$('#tsheet').classList.remove('on');else if($('#sheet').classList.contains('on'))$('#sheet').classList.remove('on');else if(cur)$('#back').click()}});
 renderStore();
 // Offline support for the web version (GitHub Pages)
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});

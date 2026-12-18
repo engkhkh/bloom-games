@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 – 18 Dec 2026
+- 🏆 Trophies: 12 to collect across the games, with a pop-up when you earn one and a Trophies page (🏆 button in the store).
+- Bigger games and store layout on iPad, tablets and desktop.
+- The store header fits small phones (360 px).
+- App Store kit in `marketing/`: listing text in English and Arabic (lengths checked), 6 iPhone 6.9" and 4 iPad 13" screenshots, review notes.
+- Store screenshots can be remade with `python marketing/make_screenshots.py`.
+
 ## 1.1.2 – 18 Dec 2026
 - Bloom Merge card now says 80 levels (World 8 is out).
 - Google Play store kit in `marketing/`: listing text in English and Arabic (lengths checked), 8 screenshots at 1080×1920, a 1024×500 feature graphic and a 512×512 icon.
