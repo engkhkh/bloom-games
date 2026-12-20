@@ -21,7 +21,8 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
-• 12 trophies to collect
+• 14 trophies to collect
+• A daily challenge with a streak to keep
 • Share your score with friends
 • Games pause when you leave the app
 
@@ -51,7 +52,8 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows."""},
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
-• 12 كأسًا لتجمعها
+• 14 كأسًا لتجمعها
+• تحدٍّ يومي وسلسلة أيام تحافظ عليها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق
 

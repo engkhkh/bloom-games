@@ -37,6 +37,13 @@ main{max-width:960px;width:100%;margin:0 auto;padding:10px 20px calc(env(safe-ar
 .pill{display:inline-block;background:#fff;color:#26321f;border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px}
 .feat .petal{position:absolute;font-size:110px;opacity:.12;inset-inline-end:-10px;bottom:-30px;pointer-events:none}
 h3.sec{font-size:17px;margin:26px 2px 12px}
+.daily{margin-top:14px;width:100%;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);text-align:start}
+.daily .di{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:none;background:#fff3c4}
+.daily .dt{flex:1;min-width:0}.daily small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.daily b{display:block;font-size:15px;margin-top:2px}.daily .ds{font-size:12px;color:var(--muted);margin-top:2px}
+.daily .get{background:var(--chip);color:var(--green);font-weight:700;font-size:13px;border-radius:999px;padding:6px 14px;flex:none}
+.daily.done .get{background:var(--green);color:#fff}
+.goal{font-size:13px;font-weight:700;color:var(--accent);text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:transform .12s}
 .card:active{transform:scale(.97)}
@@ -72,7 +79,7 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .tro span{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
 .tro.off i{filter:grayscale(1);opacity:.35}.tro.off b{color:var(--muted)}
 .sheet h2 small{font-size:14px;color:var(--muted);font-weight:600;margin-inline-start:6px}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-200%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:30;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,200%);visibility:hidden;transition:transform .35s,visibility .35s;z-index:30;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-size:14px;font-weight:600}
@@ -127,6 +134,7 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .mode button.sel{background:var(--ink);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:820px) and (min-height:820px){
+ .daily{padding:18px 22px}.daily b{font-size:19px}.daily small,.daily .ds{font-size:14px}.daily .di{width:64px;height:64px;font-size:34px}.goal{font-size:16px}
  .top{max-width:1180px}.top h1{font-size:30px}.top p{font-size:16px}.logo{width:56px;height:56px;font-size:32px;border-radius:16px}
  main{max-width:1180px}.feat{min-height:220px;padding:34px}.feat .big{font-size:96px}.feat h2{font-size:34px}.feat p{font-size:18px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.card{padding:18px}.icon{width:84px;height:84px;font-size:46px;border-radius:22px}
@@ -152,6 +160,7 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
       <div><small data-t="featured"></small><h2 data-t="bm_name"></h2><p data-t="bm_desc"></p><span class="pill" data-t="play"></span></div>
       <div class="petal">🌸</div>
     </button>
+    <button class="daily" id="daily"></button>
     <h3 class="sec" data-t="all"></h3>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
@@ -199,7 +208,7 @@ en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play
  tap:'Tap, click or press Space',start:'Tap to start',pairs:'Find all 8 pairs',
  mole_name:'Mole Patch',four_name:'Four in a Row',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
  cat_all:'All',cat_arcade:'Arcade',cat_puzzle:'Puzzle',cat_board:'Board',cat_brain:'Brain',isnew:'New',
- trophies:'Trophies',unlocked:'Trophy unlocked',settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
+ trophies:'Trophies',unlocked:'Trophy unlocked',daily:'Today’s challenge',dailyDone:'Challenge done! 🔥',streak:n=>`🔥 ${n}-day streak`,nostreak:'Start a streak today',goalPre:'Goal:',done2:'Done ✓',settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
 ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
  over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'EN',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
  bm_name:'حديقة الدمج',bm_desc:'ادمج البذور لتصبح أزهارًا في ٨٠ مرحلة.',bm_cat:'ألغاز',bm_off:'حديقة الدمج تحتاج اتصالًا بالإنترنت.',open:'افتح في المتصفح',
@@ -210,7 +219,7 @@ ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إ�
  tap:'المس الشاشة أو اضغط المسافة',start:'المس للبدء',pairs:'اعثر على ٨ أزواج',
  mole_name:'حقل الخُلد',four_name:'أربعة في صف',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
  cat_all:'الكل',cat_arcade:'أركيد',cat_puzzle:'ألغاز',cat_board:'لوحية',cat_brain:'ذكاء',isnew:'جديد',
- trophies:'الكؤوس',unlocked:'حصلت على كأس',settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
+ trophies:'الكؤوس',unlocked:'حصلت على كأس',daily:'تحدي اليوم',dailyDone:'أنجزت التحدي! 🔥',streak:n=>`🔥 سلسلة ${n} أيام`,nostreak:'ابدأ سلسلة اليوم',goalPre:'الهدف:',done2:'تم ✓',settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
 let lang='en';
 try{lang=localStorage.getItem('bg.lang')||((navigator.language||'').startsWith('ar')?'ar':'en')}catch(e){}
 const t=k=>T[lang][k]??T.en[k]??k;
@@ -267,7 +276,9 @@ const TROPHIES=[
  ['ms60','⚡','Quick digger','Clear Mole Sweeper in under 60 s','حفّار سريع','أنهِ كاشف الخُلد في أقل من 60 ثانية'],
  ['mole30','🐹','Mole master','Score 30 in Mole Patch','سيد الخُلد','30 نقطة في حقل الخُلد'],
  ['fl10','🐝','High flyer','Score 10 in Flappy Bee','طيران عالٍ','10 نقاط في النحلة الطائرة'],
- ['share','📤','Show-off','Share a score','افتخر','شارك نتيجتك']];
+ ['share','📤','Show-off','Share a score','افتخر','شارك نتيجتك'],
+ ['daily','📅','Daily gardener','Finish a daily challenge','بستاني يومي','أنجز تحدي اليوم'],
+ ['streak3','🔥','On fire','Finish daily challenges 3 days in a row','مشتعل','أنجز تحدي اليوم 3 أيام متتالية']];
 let won={},played=[];
 try{won=JSON.parse(localStorage.getItem('bg.tro')||'{}');played=JSON.parse(localStorage.getItem('bg.played')||'[]')}catch(e){}
 let toastT=null;
@@ -283,6 +294,31 @@ function renderTrophies(){const g=document.getElementById('tgrid');g.innerHTML='
   const i=document.createElement('i');i.textContent=ic;const b=document.createElement('b');b.textContent=lang==='ar'?ar:en;
   const sp=document.createElement('span');sp.textContent=lang==='ar'?ad:ed;c.append(i,b,sp);g.appendChild(c)});
  document.getElementById('tcount').textContent=`${Object.keys(won).filter(k=>TROPHIES.some(x=>x[0]===k)).length}/${TROPHIES.length}`}
+
+/* ---------- daily challenge ---------- */
+// [game, kind ('min' score, 'max' moves/time on a win), target, EN text, AR text]
+const DAILY=[
+ ['snake','min',12,'Score 12 in Garden Snake','12 نقطة في ثعبان الحديقة'],['snake','min',18,'Score 18 in Garden Snake','18 نقطة في ثعبان الحديقة'],
+ ['mole','min',20,'Score 20 in Mole Patch','20 نقطة في حقل الخُلد'],['mole','min',26,'Score 26 in Mole Patch','26 نقطة في حقل الخُلد'],
+ ['fl','min',5,'Score 5 in Flappy Bee','5 نقاط في النحلة الطائرة'],['fl','min',8,'Score 8 in Flappy Bee','8 نقاط في النحلة الطائرة'],
+ ['g2048','min',1500,'Score 1500 in Petal 2048','1500 نقطة في بتلات 2048'],['g2048','min',3000,'Score 3000 in Petal 2048','3000 نقطة في بتلات 2048'],
+ ['mem','max',18,'Clear Flower Pairs in 18 moves or fewer','أنهِ أزواج الزهور في 18 حركة أو أقل'],
+ ['ms','max',150,'Clear Mole Sweeper in under 150 s','أنهِ كاشف الخُلد في أقل من 150 ثانية'],
+ ['ttt','min',2,'Win 2 rounds of Bee Tac Toe','افز بجولتين في إكس أو النحلة'],
+ ['four','min',1,'Win a round of Four in a Row','افز بجولة في أربعة في صف']];
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function todayChallenge(){const k=dayKey();let h=2166136261;for(const c of k){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return DAILY[(h>>>0)%DAILY.length]}
+let dstate={last:'',streak:0};try{Object.assign(dstate,JSON.parse(localStorage.getItem('bg.daily')||'{}'))}catch(e){}
+function streakNow(){const y=new Date();y.setDate(y.getDate()-1);return(dstate.last===dayKey()||dstate.last===dayKey(y))?dstate.streak:0}
+function dailyCheck(gid,v,win){const c=todayChallenge();if(dstate.last===dayKey()||c[0]!==gid||v==null)return;
+ const ok=c[1]==='min'?v>=c[2]:(win&&v<=c[2]);if(!ok)return;
+ dstate.streak=streakNow()+1;dstate.last=dayKey();try{localStorage.setItem('bg.daily',JSON.stringify(dstate))}catch(e){}
+ const gl=document.querySelector('#stage .goal');if(gl)gl.remove();
+ api.toast(t('dailyDone')+' '+t('streak')(dstate.streak));unlock('daily');if(dstate.streak>=3)unlock('streak3')}
+function renderDaily(){const c=todayChallenge(),gm=GAMES.find(g=>g.id===c[0]),done=dstate.last===dayKey(),n=streakNow(),d=$('#daily');
+ d.className='daily'+(done?' done':'');d.innerHTML='';const ic=el('div','di',d,gm.icon);ic.style.background=gm.bg;
+ const tx=el('div','dt',d);el('small','',tx,'📅 '+t('daily'));el('b','',tx,lang==='ar'?c[4]:c[3]);el('div','ds',tx,n?t('streak')(n):t('nostreak'));
+ el('span','get',d,done?t('done2'):t('play'));d.onclick=()=>open(c[0])}
 
 /* ---------- games ---------- */
 const GAMES=[
@@ -483,6 +519,7 @@ function fmtBest(gm){const v=bestMem[gm.id];return v==null?'–':gm.label==='tim
 function renderStore(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('#lang').textContent=t('lang');
+ renderDaily();
  const ch=$('#chips');ch.innerHTML='';CATS.forEach(k=>{const b=el('button',k===catSel?'sel':'',ch,t('cat_'+k));b.onclick=()=>{catSel=k;sfx('tap');renderStore()}});
  const gr=$('#grid');gr.innerHTML='';
  GAMES.filter(gm=>catSel==='all'||gm.cat===catSel).forEach(gm=>{const c=el('button','card',gr);const ic=el('div','icon',c,gm.icon);ic.style.background=gm.bg;
@@ -494,10 +531,12 @@ const api={
  sfx,
  trophy:unlock,
  score(v){
+  dailyCheck(cur.id,v,false);
   const S={snake:['snake20',20],mole:['mole30',30],fl:['fl10',10],ttt:['ttt',1],four:['four',1]}[cur.id];if(S&&v>=S[1])unlock(S[0]);$('#score').textContent=cur.label==='time'?v+'s':v;if(!cur.lower&&v>(api._last||0))sfx('score');api._last=v;
   if(!cur.lower&&v>0&&(bestMem[cur.id]==null||v>bestMem[cur.id])){bestMem[cur.id]=v;saveBest();$('#best').textContent=fmtBest(cur);api._nb=true}},
  over(v,title){let nb=false;
   if(cur.lower&&v!=null&&(bestMem[cur.id]==null||v<bestMem[cur.id])){bestMem[cur.id]=v;saveBest();nb=true}
+  if(v!=null&&cur.lower)dailyCheck(cur.id,v,true);
   if(cur.id==='ms'&&v!=null){unlock('ms');if(v<60)unlock('ms60')}
   if(cur.id==='mem'&&v!=null&&v<=14)unlock('mem14');
   if(!cur.lower&&api._nb)nb=true;api._nb=false;$('#best').textContent=fmtBest(cur);sfx(nb||title===t('won')?'win':'over');
@@ -517,7 +556,8 @@ function open(id,push=true){
  $('#best').textContent=fmtBest(cur);$('#sbox').style.display=$('#bbox').style.display=cur.noscore?'none':'';
  const st=$('#stage');st.innerHTML='';st.style.padding='';ctrl=new AbortController();
  if(push)try{history.pushState({g:id},'')}catch(e){}
- requestAnimationFrame(()=>{inst=cur.make(st,api,ctrl.signal)});
+ requestAnimationFrame(()=>{inst=cur.make(st,api,ctrl.signal);
+  const c=todayChallenge();if(c[0]===id&&dstate.last!==dayKey()){const g=document.createElement('div');g.className='goal';g.textContent='📅 '+t('goalPre')+' '+(lang==='ar'?c[4]:c[3]);st.insertBefore(g,st.firstChild)}});
 }
 function close(show=true){if(inst)inst.stop();inst=null;if(ctrl)ctrl.abort();ctrl=null;$('#stage').innerHTML='';
  if(show){cur=null;$('#play').classList.remove('on');$('#store').classList.add('on');renderStore()}}

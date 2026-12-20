@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 – 20 Dec 2026
+- 📅 Daily Challenge: one goal a day on one of the games (the same for everyone on that date), shown at the top of the store and inside the game. Finish it to grow your 🔥 streak.
+- 2 new trophies (14 in total): Daily gardener and On fire (3-day streak).
+- Trophy pop-ups now show at the bottom, so they no longer cover the score.
+- Store listings and screenshots updated.
+
 ## 1.2.0 – 18 Dec 2026
 - 🏆 Trophies: 12 to collect across the games, with a pop-up when you earn one and a Trophies page (🏆 button in the store).
 - Bigger games and store layout on iPad, tablets and desktop.

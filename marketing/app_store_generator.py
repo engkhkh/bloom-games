@@ -3,13 +3,13 @@ A={
 'en':{
 'name':'Bloom Games: Garden Arcade',
 'subtitle':'9 cosy games, no ads',
-'promo':'New: 🏆 12 trophies to collect and a Share button for your best scores. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.',
+'promo':'New: 📅 a daily challenge with a 🔥 streak, plus 14 trophies to collect. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.',
 'keywords':'snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole,flappy,offline,arabic,kids',
 'description':open('google-play-listing.md').read().split('### Full description')[1].split('```')[1].strip()},
 'ar':{
 'name':'ألعاب بلوم: ألعاب الحديقة',
 'subtitle':'9 ألعاب لطيفة بلا إعلانات',
-'promo':'جديد: 🏆 12 كأسًا لتجمعها وزر لمشاركة أفضل نتائجك. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.',
+'promo':'جديد: 📅 تحدٍّ يومي مع 🔥 سلسلة أيام، و14 كأسًا لتجمعها. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.',
 'keywords':'ثعبان,2048,الغام,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب',
 'description':open('google-play-listing.md').read().split('### Full description')[2].split('```')[1].strip()}}
 LIM={'name':30,'subtitle':30,'promo':170,'keywords':100,'description':4000}

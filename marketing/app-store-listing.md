@@ -30,7 +30,7 @@ Bloom Games: Garden Arcade
 ### Promotional text (144/170)
 
 ```
-New: 🏆 12 trophies to collect and a Share button for your best scores. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.
+New: 📅 a daily challenge with a 🔥 streak, plus 14 trophies to collect. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.
 ```
 
 ### Keywords (94/100 bytes)
@@ -39,7 +39,7 @@ New: 🏆 12 trophies to collect and a Share button for your best scores. Snake,
 snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole,flappy,offline,arabic,kids
 ```
 
-### Description (1252/4000)
+### Description (1294/4000)
 
 ```
 Bloom Games is a cosy little arcade of 9 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
@@ -61,7 +61,8 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
-• 12 trophies to collect
+• 14 trophies to collect
+• A daily challenge with a streak to keep
 • Share your score with friends
 • Games pause when you leave the app
 
@@ -85,10 +86,10 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 9 ألعاب لطيفة بلا إعلانات
 ```
 
-### Promotional text (113/170)
+### Promotional text (118/170)
 
 ```
-جديد: 🏆 12 كأسًا لتجمعها وزر لمشاركة أفضل نتائجك. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.
+جديد: 📅 تحدٍّ يومي مع 🔥 سلسلة أيام، و14 كأسًا لتجمعها. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.
 ```
 
 ### Keywords (87/100 bytes)
@@ -97,7 +98,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 ثعبان,2048,الغام,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب
 ```
 
-### Description (1133/4000)
+### Description (1170/4000)
 
 ```
 ألعاب بلوم مجموعة لطيفة من 9 ألعاب بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
@@ -119,7 +120,8 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
-• 12 كأسًا لتجمعها
+• 14 كأسًا لتجمعها
+• تحدٍّ يومي وسلسلة أيام تحافظ عليها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق
 

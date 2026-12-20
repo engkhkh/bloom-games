@@ -16,7 +16,7 @@ A small game store with 9 garden-themed games.
 | 🐝 Flappy Bee | Arcade | Gaps passed |
 | 🌷 Bloom Merge | Puzzle (opens the live site) | – |
 
-English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters, 12 trophies. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
+English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters, 14 trophies, a daily challenge with streaks. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
 
 ## Folders
 
@@ -89,5 +89,5 @@ You need a Mac with Xcode and an Apple Developer account ($99/year).
 2. Add `{id:'mygame', icon:'🎯', bg:'#…', label:'score', make:mygame}` to `GAMES`.
 3. Give it a `cat` (`arcade`, `puzzle`, `board`, `brain`) and add `mygame_name` to both `T.en` and `T.ar`.
 4. Use `api.sfx('tap'|'flip'|'bad'|'boom'|'flap')` for sounds; scores and game over play their own.
-5. Add any trophies for it to `TROPHIES` and unlock them with `api.trophy('id')`.
+5. Add daily goals for it to `DAILY` and any trophies to `TROPHIES` and unlock them with `api.trophy('id')`.
 6. When you release a new web version, bump `CACHE` in `web/sw.js`.
