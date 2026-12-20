@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1 – 20 Dec 2026
+- Bloom Merge card and store listings now say 90 levels (World 9 Mushroom Woods is out).
+
 ## 1.3.0 – 20 Dec 2026
 - 📅 Daily Challenge: one goal a day on one of the games (the same for everyone on that date), shown at the top of the store and inside the game. Finish it to grow your 🔥 streak.
 - 2 new trophies (14 in total): Daily gardener and On fire (3-day streak).

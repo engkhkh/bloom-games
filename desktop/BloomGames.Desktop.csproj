@@ -8,7 +8,7 @@
     <AssemblyName>BloomGames</AssemblyName>
     <RootNamespace>BloomGames.Desktop</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.3.0</Version>
+    <Version>1.3.1</Version>
     <Product>Bloom Games</Product>
     <Company>Khalil saadawy</Company>
     <Copyright>© 2026 Khalil saadawy</Copyright>
