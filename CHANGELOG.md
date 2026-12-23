@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 – 23 Dec 2026
+- 🧱 New game, Bloom Blocks: drag pieces (or tap a piece, then a square) onto an 8×8 board; fill rows and columns to clear them. Clearing more than one line at once scores extra.
+- New trophy: Block builder (500 in Bloom Blocks). 15 trophies in total; Garden tour now asks for all 9 games.
+- Bloom Blocks joins the daily challenges.
+- Store kits updated for 10 games: listings (EN/AR), feature graphic and all screenshots.
+
 ## 1.3.1 – 20 Dec 2026
 - Bloom Merge card and store listings now say 90 levels (World 9 Mushroom Woods is out).
 

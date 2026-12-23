@@ -8,13 +8,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = 'file://' + os.path.join(ROOT, '..', 'web', 'index.html')
 
 # Trophies shown as unlocked on the trophies shot, to show what earning them looks like
-DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share']
+DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share', 'daily', 'blocks500']
 
 SETS = {
     # folder, viewport, scale, shots
-    'play':   ('screenshots', (540, 960), 2, ['store', 'mole', 'four', 'g2048', 'ms', 'fl', 'store-ar-dark', 'mem-ar']),
-    'iphone': ('app-store',   (440, 956), 3, ['store', 'mole', 'four', 'g2048', 'trophies', 'fl']),
-    'ipad':   ('app-store',   (1032, 1376), 2, ['store', 'four', 'g2048', 'trophies']),
+    'play':   ('screenshots', (540, 960), 2, ['store', 'blocks', 'mole', 'four', 'g2048', 'fl', 'store-ar-dark', 'mem-ar']),
+    'iphone': ('app-store',   (440, 956), 3, ['store', 'blocks', 'mole', 'four', 'trophies', 'fl']),
+    'ipad':   ('app-store',   (1032, 1376), 2, ['store', 'blocks', 'four', 'trophies']),
 }
 
 
@@ -54,6 +54,21 @@ async def shot(browser, vp, scale, name, path):
     elif game == 'g2048':
         for _ in range(70):
             await pg.keyboard.press(random.choice(['ArrowDown', 'ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowLeft']))
+    elif game == 'blocks':
+        # place pieces by tapping a piece, then the first square where it fits
+        for _ in range(9):
+            for k in range(3):
+                slot = pg.locator('.bslot').nth(k)
+                if await slot.locator('.bpiece').count() == 0:
+                    continue
+                await slot.click()
+                for i in range(64):
+                    await pg.locator('.bb div').nth(i).click()
+                    if await pg.locator('.bslot.sel').count() == 0:
+                        break
+                break
+            if await pg.locator('.ov').count():
+                break
     elif game == 'ms':
         await (await pg.query_selector_all('.ms button'))[40].click()
     elif game == 'fl':

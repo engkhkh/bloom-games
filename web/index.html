@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Bloom Games</title>
-<meta name="claude:search" content="A small mobile-style game store with nine garden-themed casual games: whack-a-mole, connect four against the computer, snake, 2048, a memory card match, tic-tac-toe, minesweeper and a flappy-bird style game, plus a link to Bloom Merge. Tap a card to play; best scores are kept per game. English and Arabic.">
+<meta name="claude:search" content="A small mobile-style game store with ten garden-themed casual games: a block puzzle, whack-a-mole, connect four against the computer, snake, 2048, a memory card match, tic-tac-toe, minesweeper and a flappy-bird style game, plus a link to Bloom Merge. Tap a card to play; best scores are kept per game. English and Arabic.">
 <style>
 :root{--bg:#f6f1e7;--ink:#26321f;--muted:#6f7867;--card:#fffdf8;--line:#e7dfcd;--accent:#d9466f;--green:#3d8b4c;--shadow:0 1px 2px rgba(40,50,30,.06),0 6px 18px rgba(40,50,30,.07);--chip:#efe9dc;--ovbg:rgba(246,241,231,.82);--open:#f3ecdd;--board:#cdbfa6;--cell:#e5dac5}
 :root[data-dark]{--bg:#161b14;--ink:#eef1e8;--muted:#a3ad98;--card:#212820;--line:#343d30;--chip:#2c3429;--ovbg:rgba(22,27,20,.82);--open:#d6cfbd;--board:#3d3527;--cell:#4b4333;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
@@ -100,6 +100,16 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .mole button{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;line-height:1;background:radial-gradient(circle at 50% 62%,#5b4632 0 44%,#8bc48f 45% 100%);transition:transform .08s}
 .mole button.up{animation:pop .15s ease-out}.mole button.hit{transform:scale(.88)}
 @keyframes pop{from{transform:translateY(14%) scale(.8)}}
+/* blocks */
+.bb{display:grid;gap:3px;background:var(--board);padding:4px;border-radius:14px;box-sizing:content-box;touch-action:none}
+.bb div{border-radius:6px;background:var(--cell)}
+.bb div.pv{box-shadow:inset 0 0 0 3px var(--green)}.bb div.bad{box-shadow:inset 0 0 0 3px var(--accent)}
+.bb div.clr{animation:clr .3s ease-out}@keyframes clr{from{transform:scale(1.15);filter:brightness(1.6)}}
+.btray{display:flex;align-items:center;justify-content:space-around;gap:8px}
+.bslot{flex:1;height:100%;display:grid;place-items:center;border-radius:14px;touch-action:none;cursor:grab}
+.bslot.sel{background:var(--chip);box-shadow:inset 0 0 0 2px var(--green)}
+.bpiece{position:relative}.bpiece div{position:absolute;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.ghost{position:fixed;pointer-events:none;z-index:40;opacity:.92;left:0;top:0}
 /* four */
 .c4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#2f6f3e;padding:7px;border-radius:16px;box-shadow:var(--shadow)}
 .c4 button{aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;line-height:1}
@@ -198,7 +208,7 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
 'use strict';
 /* ---------- text ---------- */
 const T={
-en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play:'Play',all:'All games',best:'Best',score:'Score',moves:'Moves',time:'Time',wins:'Wins',
+en:{title:'Bloom Games',sub:'10 games · free · no ads',featured:'Featured',play:'Play',all:'All games',best:'Best',score:'Score',moves:'Moves',time:'Time',wins:'Wins',
  over:'Game over',again:'Play again',share:'Share',copied:'Copied!',shareText:(g,l,v)=>`I got ${l} ${v} in ${g} on Bloom Games 🌸`,won:'You won!',newbest:'New best!',lang:'عربي',foot:'Made with 🌸 · Works offline · No accounts, no ads',
  bm_name:'Bloom Merge',bm_desc:'Merge seeds into flowers across 90 garden levels.',bm_cat:'Puzzle',bm_off:'Bloom Merge needs an internet connection.',open:'Open in browser',
  snake_name:'Garden Snake',snake_desc:'Arcade',g2048_name:'Petal 2048',g2048_desc:'Puzzle',mem_name:'Flower Pairs',mem_desc:'Memory',
@@ -206,10 +216,10 @@ en:{title:'Bloom Games',sub:'9 games · free · no ads',featured:'Featured',play
  swipe:'Swipe or use the arrow keys',yourturn:'Your turn',aiturn:'Thinking…',youwin:'You win! 🎉',aiwin:'The flower wins 🌻',draw:'Draw',next:'Next round',
  tally:(w,d,l)=>`Won ${w} · Draw ${d} · Lost ${l}`,dig:'⛏️ Dig',flag:'🚩 Flag',mshint:'Long-press or right-click to flag',boom:'You hit a mole!',
  tap:'Tap, click or press Space',start:'Tap to start',pairs:'Find all 8 pairs',
- mole_name:'Mole Patch',four_name:'Four in a Row',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
+ mole_name:'Mole Patch',four_name:'Four in a Row',blocks_name:'Bloom Blocks',blockhint:'Drag a piece onto the board (or tap a piece, then a square). Fill a row or column to clear it.',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
  cat_all:'All',cat_arcade:'Arcade',cat_puzzle:'Puzzle',cat_board:'Board',cat_brain:'Brain',isnew:'New',
  trophies:'Trophies',unlocked:'Trophy unlocked',daily:'Today’s challenge',dailyDone:'Challenge done! 🔥',streak:n=>`🔥 ${n}-day streak`,nostreak:'Start a streak today',goalPre:'Goal:',done2:'Done ✓',settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
-ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
+ar:{title:'ألعاب بلوم',sub:'١٠ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
  over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'EN',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
  bm_name:'حديقة الدمج',bm_desc:'ادمج البذور لتصبح أزهارًا في ٩٠ مرحلة.',bm_cat:'ألغاز',bm_off:'حديقة الدمج تحتاج اتصالًا بالإنترنت.',open:'افتح في المتصفح',
  snake_name:'ثعبان الحديقة',snake_desc:'أركيد',g2048_name:'بتلات ٢٠٤٨',g2048_desc:'ألغاز',mem_name:'أزواج الزهور',mem_desc:'ذاكرة',
@@ -217,7 +227,7 @@ ar:{title:'ألعاب بلوم',sub:'٩ ألعاب · مجانية · بلا إ�
  swipe:'اسحب أو استخدم الأسهم',yourturn:'دورك',aiturn:'يفكّر…',youwin:'فزت! 🎉',aiwin:'فازت الزهرة 🌻',draw:'تعادل',next:'جولة جديدة',
  tally:(w,d,l)=>`فوز ${w} · تعادل ${d} · خسارة ${l}`,dig:'⛏️ احفر',flag:'🚩 علَم',mshint:'اضغط مطولًا أو بالزر الأيمن لوضع علَم',boom:'أصبت خُلدًا!',
  tap:'المس الشاشة أو اضغط المسافة',start:'المس للبدء',pairs:'اعثر على ٨ أزواج',
- mole_name:'حقل الخُلد',four_name:'أربعة في صف',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
+ mole_name:'حقل الخُلد',four_name:'أربعة في صف',blocks_name:'مكعبات بلوم',blockhint:'اسحب قطعة إلى اللوحة (أو المس قطعة ثم مربعًا). املأ صفًا أو عمودًا لمسحه.',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
  cat_all:'الكل',cat_arcade:'أركيد',cat_puzzle:'ألغاز',cat_board:'لوحية',cat_brain:'ذكاء',isnew:'جديد',
  trophies:'الكؤوس',unlocked:'حصلت على كأس',daily:'تحدي اليوم',dailyDone:'أنجزت التحدي! 🔥',streak:n=>`🔥 سلسلة ${n} أيام`,nostreak:'ابدأ سلسلة اليوم',goalPre:'الهدف:',done2:'تم ✓',settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
 let lang='en';
@@ -266,7 +276,7 @@ function stageSize(){const s=$('#stage');return{w:s.clientWidth-20,h:s.clientHei
 /* ---------- trophies ---------- */
 const TROPHIES=[
  ['first','🌱','First sprout','Play any game','أول برعم','العب أي لعبة'],
- ['all','🧺','Garden tour','Play all 8 games','جولة في الحديقة','العب الألعاب الثماني'],
+ ['all','🧺','Garden tour','Play all 9 games','جولة في الحديقة','العب الألعاب التسع'],
  ['snake20','🐍','Long snake','Score 20 in Garden Snake','ثعبان طويل','20 نقطة في ثعبان الحديقة'],
  ['t512','🌼','Big bloom','Make a 512 petal in Petal 2048','زهرة كبيرة','اصنع بتلة 512 في بتلات 2048'],
  ['mem14','🧠','Sharp memory','Clear Flower Pairs in 14 moves or fewer','ذاكرة قوية','أنهِ أزواج الزهور في 14 حركة أو أقل'],
@@ -277,6 +287,7 @@ const TROPHIES=[
  ['mole30','🐹','Mole master','Score 30 in Mole Patch','سيد الخُلد','30 نقطة في حقل الخُلد'],
  ['fl10','🐝','High flyer','Score 10 in Flappy Bee','طيران عالٍ','10 نقاط في النحلة الطائرة'],
  ['share','📤','Show-off','Share a score','افتخر','شارك نتيجتك'],
+ ['blocks500','🧱','Block builder','Score 500 in Bloom Blocks','بنّاء ماهر','500 نقطة في مكعبات بلوم'],
  ['daily','📅','Daily gardener','Finish a daily challenge','بستاني يومي','أنجز تحدي اليوم'],
  ['streak3','🔥','On fire','Finish daily challenges 3 days in a row','مشتعل','أنجز تحدي اليوم 3 أيام متتالية']];
 let won={},played=[];
@@ -305,7 +316,8 @@ const DAILY=[
  ['mem','max',18,'Clear Flower Pairs in 18 moves or fewer','أنهِ أزواج الزهور في 18 حركة أو أقل'],
  ['ms','max',150,'Clear Mole Sweeper in under 150 s','أنهِ كاشف الخُلد في أقل من 150 ثانية'],
  ['ttt','min',2,'Win 2 rounds of Bee Tac Toe','افز بجولتين في إكس أو النحلة'],
- ['four','min',1,'Win a round of Four in a Row','افز بجولة في أربعة في صف']];
+ ['four','min',1,'Win a round of Four in a Row','افز بجولة في أربعة في صف'],
+ ['blocks','min',250,'Score 250 in Bloom Blocks','250 نقطة في مكعبات بلوم']];
 const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function todayChallenge(){const k=dayKey();let h=2166136261;for(const c of k){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return DAILY[(h>>>0)%DAILY.length]}
 let dstate={last:'',streak:0};try{Object.assign(dstate,JSON.parse(localStorage.getItem('bg.daily')||'{}'))}catch(e){}
@@ -322,8 +334,9 @@ function renderDaily(){const c=todayChallenge(),gm=GAMES.find(g=>g.id===c[0]),do
 
 /* ---------- games ---------- */
 const GAMES=[
-{id:'mole',icon:'🐹',bg:'#f3e2cf',label:'score',cat:'arcade',isNew:true,make:mole},
-{id:'four',icon:'🌺',bg:'#e2efe0',label:'wins',cat:'board',isNew:true,make:four},
+{id:'blocks',icon:'🧱',bg:'#e7e0f6',label:'score',cat:'puzzle',isNew:true,make:blocks},
+{id:'mole',icon:'🐹',bg:'#f3e2cf',label:'score',cat:'arcade',make:mole},
+{id:'four',icon:'🌺',bg:'#e2efe0',label:'wins',cat:'board',make:four},
 {id:'snake',icon:'🐍',bg:'#dff0d8',label:'score',cat:'arcade',make:snake},
 {id:'g2048',icon:'🌼',bg:'#fbecc9',label:'score',cat:'puzzle',make:g2048},
 {id:'mem',icon:'🃏',bg:'#fde4ea',label:'moves',lower:true,cat:'brain',make:memory},
@@ -475,6 +488,57 @@ function mole(st,api,sig){
  reset();return{restart:reset,stop(){alive=false;clearInterval(tick);clearTimeout(spawnT)}};
 }
 
+function blocks(st,api,sig){
+ const N=8,{w,h}=stageSize(),size=Math.floor(Math.min(w-8,(h-70)/1.4,440*BIG())),P=(size+3)/N;
+ const board=el('div','bb',st);board.style.width=board.style.height=size+'px';board.style.gridTemplateColumns=`repeat(${N},1fr)`;
+ const tray=el('div','btray',st);tray.style.width=size+'px';tray.style.height=Math.round(P*2.7)+'px';el('div','small',st,t('blockhint'));
+ const cells=[...Array(N*N)].map((_,i)=>{const c=el('div','',board);c.addEventListener('click',()=>tapCell(i));return c});
+ const SH=[[[0,0]],[[0,0],[1,0]],[[0,0],[0,1]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[0,1],[1,1]],
+  [[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],
+  [[0,0],[1,0],[2,0],[1,1]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],
+  [[0,0],[1,0],[2,0],[3,0],[4,0]],[[0,0],[0,1],[0,2],[0,3],[0,4]]];
+ const COLS=['#f6a3b8','#f39563','#edd073','#8bc48f','#7fc3e0','#b9a0e8','#e8796a'];
+ let g,pieces,score,sel=-1,drag=null;
+ const dims=p=>[Math.max(...p.s.map(q=>q[0]))+1,Math.max(...p.s.map(q=>q[1]))+1];
+ const fits=(p,x,y)=>p.s.every(([a,b])=>{const X=x+a,Y=y+b;return X>=0&&Y>=0&&X<N&&Y<N&&!g[Y*N+X]});
+ function anyFit(p){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(fits(p,x,y))return true;return false}
+ function deal(){pieces=[0,1,2].map(()=>({s:SH[rnd(SH.length)],c:COLS[rnd(COLS.length)],used:false}))}
+ function drawPiece(parent,p,m){const[mw,mh]=dims(p),pc=el('div','bpiece',parent);pc.style.width=mw*m+'px';pc.style.height=mh*m+'px';
+  p.s.forEach(([a,b])=>{const d=el('div','',pc);d.style.cssText=`left:${a*m}px;top:${b*m}px;width:${m-3}px;height:${m-3}px;background:${p.c}`});return pc}
+ function renderBoard(prev,cleared){cells.forEach((c,i)=>{c.style.background=g[i]||'';c.className=''});
+  if(prev)prev.cells.forEach(i=>cells[i].className=prev.ok?'pv':'bad');
+  if(cleared)cleared.forEach(i=>cells[i].className='clr')}
+ function renderTray(){tray.innerHTML='';pieces.forEach((p,k)=>{const slot=el('div','bslot'+(k===sel?' sel':''),tray);if(p.used)return;
+   const pc=drawPiece(slot,p,Math.min(P*.55,26*BIG()));if(!anyFit(p))pc.style.opacity=.35;
+   slot.addEventListener('pointerdown',e=>startDrag(e,k))})}
+ function startDrag(e,k){const p=pieces[k];if(p.used)return;e.preventDefault();
+  const gh=drawPiece(document.body,p,P);gh.classList.add('ghost');const[mw,mh]=dims(p);
+  const slot=e.currentTarget;slot.style.opacity=.3;
+  drag={k,gh,slot,sx:e.clientX,sy:e.clientY,moved:false,lift:e.pointerType==='mouse'?0:P*1.6,mw,mh,x:-99,y:-99};move(e)}
+ function move(e){if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)drag.moved=true;
+  const L=e.clientX-drag.mw*P/2,T=e.clientY-drag.mh*P/2-drag.lift;drag.gh.style.transform=`translate(${L}px,${T}px)`;
+  const r=board.getBoundingClientRect(),x=Math.round((L-r.left-4)/P),y=Math.round((T-r.top-4)/P);
+  if(x===drag.x&&y===drag.y)return;drag.x=x;drag.y=y;const p=pieces[drag.k];
+  const inside=p.s.map(([a,b])=>[x+a,y+b]).filter(([X,Y])=>X>=0&&Y>=0&&X<N&&Y<N).map(([X,Y])=>Y*N+X);
+  renderBoard(drag.moved&&inside.length?{cells:inside,ok:fits(p,x,y)}:null)}
+ function end(){if(!drag)return;const d=drag;drag=null;d.gh.remove();d.slot.style.opacity='';
+  if(!d.moved){sel=sel===d.k?-1:d.k;api.sfx('flip');renderBoard();renderTray();return}
+  if(fits(pieces[d.k],d.x,d.y))place(d.k,d.x,d.y);else{renderBoard();api.sfx('bad')}}
+ function tapCell(i){if(sel<0)return;const x=i%N,y=(i/N)|0;if(fits(pieces[sel],x,y))place(sel,x,y);else api.sfx('bad')}
+ function place(k,x,y){const p=pieces[k];p.s.forEach(([a,b])=>g[(y+b)*N+x+a]=p.c);p.used=true;sel=-1;
+  const clr=new Set();let lines=0;
+  for(let r=0;r<N;r++){let full=true;for(let c=0;c<N;c++)if(!g[r*N+c])full=false;if(full){lines++;for(let c=0;c<N;c++)clr.add(r*N+c)}}
+  for(let c=0;c<N;c++){let full=true;for(let r=0;r<N;r++)if(!g[r*N+c])full=false;if(full){lines++;for(let r=0;r<N;r++)clr.add(r*N+c)}}
+  clr.forEach(i=>g[i]=0);
+  if(lines)api.sfx(lines>1?'win':'score');else api.sfx('tap');
+  score+=p.s.length+10*lines*lines;api._last=score;api.score(score);
+  if(pieces.every(q=>q.used))deal();renderBoard(null,clr);renderTray();
+  if(!pieces.some(q=>!q.used&&anyFit(q)))setTimeout(()=>api.over(score),450)}
+ function reset(){g=Array(N*N).fill(0);score=0;sel=-1;api.score(0);deal();renderBoard();renderTray()}
+ addEventListener('pointermove',move,{signal:sig});addEventListener('pointerup',end,{signal:sig});addEventListener('pointercancel',end,{signal:sig});
+ reset();return{restart:reset,stop(){if(drag){drag.gh.remove();drag=null}}};
+}
+
 function four(st,api,sig){
  const R=6,C=7,{w,h}=stageSize(),cw=Math.floor(Math.min((w-16)/C,(h-130)/R,66*BIG())),msg=el('div','msg',st),box=el('div','c4',st);box.style.width=cw*C+'px';
  const tally=el('div','small',st),nb=el('button','btn',st,t('next'));
@@ -532,7 +596,7 @@ const api={
  trophy:unlock,
  score(v){
   dailyCheck(cur.id,v,false);
-  const S={snake:['snake20',20],mole:['mole30',30],fl:['fl10',10],ttt:['ttt',1],four:['four',1]}[cur.id];if(S&&v>=S[1])unlock(S[0]);$('#score').textContent=cur.label==='time'?v+'s':v;if(!cur.lower&&v>(api._last||0))sfx('score');api._last=v;
+  const S={blocks:['blocks500',500],snake:['snake20',20],mole:['mole30',30],fl:['fl10',10],ttt:['ttt',1],four:['four',1]}[cur.id];if(S&&v>=S[1])unlock(S[0]);$('#score').textContent=cur.label==='time'?v+'s':v;if(!cur.lower&&v>(api._last||0))sfx('score');api._last=v;
   if(!cur.lower&&v>0&&(bestMem[cur.id]==null||v>bestMem[cur.id])){bestMem[cur.id]=v;saveBest();$('#best').textContent=fmtBest(cur);api._nb=true}},
  over(v,title){let nb=false;
   if(cur.lower&&v!=null&&(bestMem[cur.id]==null||v<bestMem[cur.id])){bestMem[cur.id]=v;saveBest();nb=true}

@@ -2,15 +2,15 @@
 A={
 'en':{
 'name':'Bloom Games: Garden Arcade',
-'subtitle':'9 cosy games, no ads',
-'promo':'New: 📅 a daily challenge with a 🔥 streak, plus 14 trophies to collect. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.',
-'keywords':'snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole,flappy,offline,arabic,kids',
+'subtitle':'10 cosy games, no ads',
+'promo':'New: 🧱 Bloom Blocks, a block puzzle! Plus a daily challenge with a 🔥 streak and 15 trophies. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.',
+'keywords':'block puzzle,snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole,flappy,offline',
 'description':open('google-play-listing.md').read().split('### Full description')[1].split('```')[1].strip()},
 'ar':{
 'name':'ألعاب بلوم: ألعاب الحديقة',
-'subtitle':'9 ألعاب لطيفة بلا إعلانات',
-'promo':'جديد: 📅 تحدٍّ يومي مع 🔥 سلسلة أيام، و14 كأسًا لتجمعها. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.',
-'keywords':'ثعبان,2048,الغام,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب',
+'subtitle':'10 ألعاب لطيفة بلا إعلانات',
+'promo':'جديد: 🧱 مكعبات بلوم! وتحدٍّ يومي مع 🔥 سلسلة أيام و15 كأسًا. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.',
+'keywords':'مكعبات,ثعبان,2048,الغام,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب',
 'description':open('google-play-listing.md').read().split('### Full description')[2].split('```')[1].strip()}}
 LIM={'name':30,'subtitle':30,'promo':170,'keywords':100,'description':4000}
 out=["# Bloom Games – App Store listing (iPhone and iPad)","","Paste each field into App Store Connect. Lengths are checked against Apple's limits.","",
@@ -22,6 +22,6 @@ for lang,label in [('en','English (U.S.) – primary'),('ar','Arabic')]:
     unit=' bytes' if k=='keywords' else ''
     out+=[f"### {l} ({n}/{LIM[k]}{unit})","","```",v,"```",""]
 out+=["## Screenshots","","- iPhone 6.9\" (1320×2868): `marketing/app-store/iphone-*.png`","- iPad 13\" (2064×2752): `marketing/app-store/ipad-*.png`","",
-"## Review notes (paste into App Review Information)","","```","Bloom Games is a collection of 8 small games built into the app that work offline (no account or login needed). The ninth tile, Bloom Merge, opens our separate web game and needs internet. The app collects no data and has no ads or purchases.","```",""]
+"## Review notes (paste into App Review Information)","","```","Bloom Games is a collection of 9 small games built into the app that work offline (no account or login needed). The tenth tile, Bloom Merge, opens our separate web game and needs internet. The app collects no data and has no ads or purchases.","```",""]
 open('app-store-listing.md','w').write("\n".join(out))
 for l in A: print(l,{k:(len(A[l][k].encode()) if k=='keywords' else len(A[l][k])) for k in LIM})

@@ -12,24 +12,25 @@ Website: https://engkhkh.github.io/bloom-games/
 
 ## English (en-US) – default
 
-### App name (27/30)
+### App name (28/30)
 
 ```
-Bloom Games: 9 Garden Games
+Bloom Games: 10 Garden Games
 ```
 
-### Short description (78/80)
+### Short description (79/80)
 
 ```
-Snake, 2048, Four in a Row, Minesweeper and more. Free, no ads, works offline.
+Block puzzle, Snake, 2048, Four in a Row and more. Free, no ads, works offline.
 ```
 
-### Full description (1294/4000)
+### Full description (1380/4000)
 
 ```
-Bloom Games is a cosy little arcade of 9 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
+Bloom Games is a cosy little arcade of 10 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
 
 THE GAMES
+🧱 Bloom Blocks – drag pieces onto the board and fill rows and columns to clear them.
 🐹 Mole Patch – tap the hamsters before they hide. Stars give +3, but don't tap the bees!
 🌺 Four in a Row – drop flowers and get four in a row before the computer does.
 🐍 Garden Snake – eat flowers and grow longer. It gets faster as you go.
@@ -46,7 +47,7 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
-• 14 trophies to collect
+• 15 trophies to collect
 • A daily challenge with a streak to keep
 • Share your score with friends
 • Games pause when you leave the app
@@ -65,18 +66,19 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 ألعاب بلوم: ألعاب الحديقة
 ```
 
-### Short description (78/80)
+### Short description (79/80)
 
 ```
-الثعبان و2048 وأربعة في صف وكاشف الألغام. مجانية بلا إعلانات وتعمل بلا إنترنت.
+مكعبات والثعبان و2048 وأربعة في صف وغيرها. مجانية بلا إعلانات وتعمل بلا إنترنت.
 ```
 
-### Full description (1170/4000)
+### Full description (1239/4000)
 
 ```
-ألعاب بلوم مجموعة لطيفة من 9 ألعاب بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
+ألعاب بلوم مجموعة لطيفة من 10 ألعاب بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
 
 الألعاب
+🧱 مكعبات بلوم – اسحب القطع إلى اللوحة واملأ الصفوف والأعمدة لمسحها.
 🐹 حقل الخُلد – المس الهامستر قبل أن يختبئ. النجمة تعطيك 3 نقاط، لكن لا تلمس النحل!
 🌺 أربعة في صف – أسقط الزهور واجمع أربعًا في صف قبل الكمبيوتر.
 🐍 ثعبان الحديقة – كُل الزهور ليطول الثعبان، وتزداد السرعة كلما تقدمت.
@@ -93,7 +95,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
-• 14 كأسًا لتجمعها
+• 15 كأسًا لتجمعها
 • تحدٍّ يومي وسلسلة أيام تحافظ عليها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق
