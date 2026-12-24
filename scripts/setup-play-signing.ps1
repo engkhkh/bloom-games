@@ -108,7 +108,12 @@ $secrets = [ordered]@{
 
 $gh = Get-Command gh -ErrorAction SilentlyContinue
 $ghReady = $false
-if ($gh) { & gh auth status 2>$null | Out-Null; $ghReady = ($LASTEXITCODE -eq 0) }
+if ($gh) {
+  # gh writes "not logged in" to stderr; in Windows PowerShell 5.1 that must not stop the script
+  $ErrorActionPreference = 'Continue'
+  try { & gh auth status *> $null; $ghReady = ($LASTEXITCODE -eq 0) } catch { $ghReady = $false }
+  $ErrorActionPreference = 'Stop'
+}
 
 if ($ghReady) {
   foreach ($k in $secrets.Keys) {
