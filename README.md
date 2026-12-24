@@ -55,6 +55,11 @@ Push a tag such as `v1.0.0` to get a GitHub Release with all files.
 
 ## Publish on Google Play
 
+**Easiest:** on your Windows PC, in the Bloom-Games folder, run
+`powershell -ExecutionPolicy Bypass -File scripts\setup-play-signing.ps1`.
+It reuses your Bloom Merge key (or makes a new one), checks the password, and adds the 4 GitHub secrets for you.
+The manual steps are below.
+
 1. Make an upload key once (keep it safe, you can never replace a lost one without Google support):
    `keytool -genkey -v -keystore bloom-games.jks -keyalg RSA -keysize 2048 -validity 10000 -alias bloomgames`
 2. In GitHub → Settings → Secrets → Actions, add:
