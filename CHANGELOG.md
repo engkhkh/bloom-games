@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 – 24 Dec 2026
+- 🍯 New game, Nectar Sort: tap a jar, then another, to pour; sort every colour into its own jar. Levels get harder (3 to 8 colours), every level is checked to be solvable, and your level is saved. Undo and Restart buttons.
+- New trophy: Sweet sorter (clear 10 levels). 16 trophies in total; Garden tour now asks for all 10 games.
+- Store kits updated for 11 games.
+
 ## 1.4.1 – 24 Dec 2026
 - Android builds are now signed with the Bloom Games key, ready for Google Play.
 - New signed, installable `bloom-games.apk`.

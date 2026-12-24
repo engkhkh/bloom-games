@@ -8,7 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Bloom Games</title>
-<meta name="claude:search" content="A small mobile-style game store with ten garden-themed casual games: a block puzzle, whack-a-mole, connect four against the computer, snake, 2048, a memory card match, tic-tac-toe, minesweeper and a flappy-bird style game, plus a link to Bloom Merge. Tap a card to play; best scores are kept per game. English and Arabic.">
+<meta name="claude:search" content="A small mobile-style game store with eleven garden-themed casual games: a colour-sorting jar puzzle, a block puzzle, whack-a-mole, connect four against the computer, snake, 2048, a memory card match, tic-tac-toe, minesweeper and a flappy-bird style game, plus a link to Bloom Merge. Tap a card to play; best scores are kept per game. English and Arabic.">
 <style>
 :root{--bg:#f6f1e7;--ink:#26321f;--muted:#6f7867;--card:#fffdf8;--line:#e7dfcd;--accent:#d9466f;--green:#3d8b4c;--shadow:0 1px 2px rgba(40,50,30,.06),0 6px 18px rgba(40,50,30,.07);--chip:#efe9dc;--ovbg:rgba(246,241,231,.82);--open:#f3ecdd;--board:#cdbfa6;--cell:#e5dac5}
 :root[data-dark]{--bg:#161b14;--ink:#eef1e8;--muted:#a3ad98;--card:#212820;--line:#343d30;--chip:#2c3429;--ovbg:rgba(22,27,20,.82);--open:#d6cfbd;--board:#3d3527;--cell:#4b4333;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25)}
@@ -110,6 +110,14 @@ h3.sec{font-size:17px;margin:26px 2px 12px}
 .bslot.sel{background:var(--chip);box-shadow:inset 0 0 0 2px var(--green)}
 .bpiece{position:relative}.bpiece div{position:absolute;border-radius:5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
 .ghost{position:fixed;pointer-events:none;z-index:40;opacity:.92;left:0;top:0}
+/* nectar sort */
+.nsort{display:grid;gap:16px 12px;justify-content:center;align-items:end}
+.tube{border:3px solid var(--line);border-top:0;border-radius:0 0 22px 22px;background:var(--card);display:flex;flex-direction:column-reverse;justify-content:flex-start;padding:4px;gap:2px;overflow:hidden;transition:transform .15s,border-color .15s}
+.tube.sel{transform:translateY(-14px);border-color:var(--green)}
+.tube.bad{animation:shake .3s}.tube.done{border-color:#e7c24a}
+.seg{border-radius:6px;display:grid;place-items:center;line-height:1;flex:none}
+.seg:first-child{border-radius:6px 6px 16px 16px}
+.mode button:disabled{opacity:.4}
 /* four */
 .c4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#2f6f3e;padding:7px;border-radius:16px;box-shadow:var(--shadow)}
 .c4 button{aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;line-height:1}
@@ -208,7 +216,7 @@ iframe.ext{border:0;width:100%;height:100%;border-radius:14px;background:#fff}
 'use strict';
 /* ---------- text ---------- */
 const T={
-en:{title:'Bloom Games',sub:'10 games · free · no ads',featured:'Featured',play:'Play',all:'All games',best:'Best',score:'Score',moves:'Moves',time:'Time',wins:'Wins',
+en:{title:'Bloom Games',sub:'11 games · free · no ads',featured:'Featured',play:'Play',all:'All games',best:'Best',score:'Score',moves:'Moves',time:'Time',wins:'Wins',
  over:'Game over',again:'Play again',share:'Share',copied:'Copied!',shareText:(g,l,v)=>`I got ${l} ${v} in ${g} on Bloom Games 🌸`,won:'You won!',newbest:'New best!',lang:'عربي',foot:'Made with 🌸 · Works offline · No accounts, no ads',
  bm_name:'Bloom Merge',bm_desc:'Merge seeds into flowers across 90 garden levels.',bm_cat:'Puzzle',bm_off:'Bloom Merge needs an internet connection.',open:'Open in browser',
  snake_name:'Garden Snake',snake_desc:'Arcade',g2048_name:'Petal 2048',g2048_desc:'Puzzle',mem_name:'Flower Pairs',mem_desc:'Memory',
@@ -216,10 +224,10 @@ en:{title:'Bloom Games',sub:'10 games · free · no ads',featured:'Featured',pla
  swipe:'Swipe or use the arrow keys',yourturn:'Your turn',aiturn:'Thinking…',youwin:'You win! 🎉',aiwin:'The flower wins 🌻',draw:'Draw',next:'Next round',
  tally:(w,d,l)=>`Won ${w} · Draw ${d} · Lost ${l}`,dig:'⛏️ Dig',flag:'🚩 Flag',mshint:'Long-press or right-click to flag',boom:'You hit a mole!',
  tap:'Tap, click or press Space',start:'Tap to start',pairs:'Find all 8 pairs',
- mole_name:'Mole Patch',four_name:'Four in a Row',blocks_name:'Bloom Blocks',blockhint:'Drag a piece onto the board (or tap a piece, then a square). Fill a row or column to clear it.',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
+ mole_name:'Mole Patch',four_name:'Four in a Row',sort_name:'Nectar Sort',sorthint:'Tap a jar, then another, to pour. Sort every colour into its own jar.',level:'Level',cleared:'Cleared',levelDone:'Level complete! 🎉',undo:'Undo',retry:'Restart',blocks_name:'Bloom Blocks',blockhint:'Drag a piece onto the board (or tap a piece, then a square). Fill a row or column to clear it.',molehint:'Tap 🐹 +1 · 🌟 +3 · don’t tap 🐝 −2',fourhint:'Get four 🌸 in a row',
  cat_all:'All',cat_arcade:'Arcade',cat_puzzle:'Puzzle',cat_board:'Board',cat_brain:'Brain',isnew:'New',
  trophies:'Trophies',unlocked:'Trophy unlocked',daily:'Today’s challenge',dailyDone:'Challenge done! 🔥',streak:n=>`🔥 ${n}-day streak`,nostreak:'Start a streak today',goalPre:'Goal:',done2:'Done ✓',settings:'Settings',sound:'Sound',vibe:'Vibration',theme:'Theme',auto:'Auto',light:'Light',dark:'Dark',done:'Done'},
-ar:{title:'ألعاب بلوم',sub:'١٠ ألعاب · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
+ar:{title:'ألعاب بلوم',sub:'١١ لعبة · مجانية · بلا إعلانات',featured:'مميّزة',play:'العب',all:'كل الألعاب',best:'الأفضل',score:'النقاط',moves:'الحركات',time:'الوقت',wins:'الفوز',
  over:'انتهت اللعبة',again:'العب مرة أخرى',share:'شارك',copied:'تم النسخ!',shareText:(g,l,v)=>`حصلت على ${l} ${v} في ${g} على ألعاب بلوم 🌸`,won:'فزت!',newbest:'رقم قياسي جديد!',lang:'EN',foot:'صُنعت بحب 🌸 · تعمل بلا إنترنت · بلا حسابات ولا إعلانات',
  bm_name:'حديقة الدمج',bm_desc:'ادمج البذور لتصبح أزهارًا في ٩٠ مرحلة.',bm_cat:'ألغاز',bm_off:'حديقة الدمج تحتاج اتصالًا بالإنترنت.',open:'افتح في المتصفح',
  snake_name:'ثعبان الحديقة',snake_desc:'أركيد',g2048_name:'بتلات ٢٠٤٨',g2048_desc:'ألغاز',mem_name:'أزواج الزهور',mem_desc:'ذاكرة',
@@ -227,7 +235,7 @@ ar:{title:'ألعاب بلوم',sub:'١٠ ألعاب · مجانية · بلا �
  swipe:'اسحب أو استخدم الأسهم',yourturn:'دورك',aiturn:'يفكّر…',youwin:'فزت! 🎉',aiwin:'فازت الزهرة 🌻',draw:'تعادل',next:'جولة جديدة',
  tally:(w,d,l)=>`فوز ${w} · تعادل ${d} · خسارة ${l}`,dig:'⛏️ احفر',flag:'🚩 علَم',mshint:'اضغط مطولًا أو بالزر الأيمن لوضع علَم',boom:'أصبت خُلدًا!',
  tap:'المس الشاشة أو اضغط المسافة',start:'المس للبدء',pairs:'اعثر على ٨ أزواج',
- mole_name:'حقل الخُلد',four_name:'أربعة في صف',blocks_name:'مكعبات بلوم',blockhint:'اسحب قطعة إلى اللوحة (أو المس قطعة ثم مربعًا). املأ صفًا أو عمودًا لمسحه.',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
+ mole_name:'حقل الخُلد',four_name:'أربعة في صف',sort_name:'فرز الرحيق',sorthint:'المس جرة ثم أخرى لتصب. افرز كل لون في جرته.',level:'المرحلة',cleared:'المنجزة',levelDone:'أنهيت المرحلة! 🎉',undo:'تراجع',retry:'من جديد',blocks_name:'مكعبات بلوم',blockhint:'اسحب قطعة إلى اللوحة (أو المس قطعة ثم مربعًا). املأ صفًا أو عمودًا لمسحه.',molehint:'المس 🐹 +١ · 🌟 +٣ · لا تلمس 🐝 −٢',fourhint:'اجمع أربع 🌸 في صف',
  cat_all:'الكل',cat_arcade:'أركيد',cat_puzzle:'ألغاز',cat_board:'لوحية',cat_brain:'ذكاء',isnew:'جديد',
  trophies:'الكؤوس',unlocked:'حصلت على كأس',daily:'تحدي اليوم',dailyDone:'أنجزت التحدي! 🔥',streak:n=>`🔥 سلسلة ${n} أيام`,nostreak:'ابدأ سلسلة اليوم',goalPre:'الهدف:',done2:'تم ✓',settings:'الإعدادات',sound:'الصوت',vibe:'الاهتزاز',theme:'المظهر',auto:'تلقائي',light:'فاتح',dark:'داكن',done:'تم'}};
 let lang='en';
@@ -276,7 +284,7 @@ function stageSize(){const s=$('#stage');return{w:s.clientWidth-20,h:s.clientHei
 /* ---------- trophies ---------- */
 const TROPHIES=[
  ['first','🌱','First sprout','Play any game','أول برعم','العب أي لعبة'],
- ['all','🧺','Garden tour','Play all 9 games','جولة في الحديقة','العب الألعاب التسع'],
+ ['all','🧺','Garden tour','Play all 10 games','جولة في الحديقة','العب الألعاب العشر'],
  ['snake20','🐍','Long snake','Score 20 in Garden Snake','ثعبان طويل','20 نقطة في ثعبان الحديقة'],
  ['t512','🌼','Big bloom','Make a 512 petal in Petal 2048','زهرة كبيرة','اصنع بتلة 512 في بتلات 2048'],
  ['mem14','🧠','Sharp memory','Clear Flower Pairs in 14 moves or fewer','ذاكرة قوية','أنهِ أزواج الزهور في 14 حركة أو أقل'],
@@ -287,6 +295,7 @@ const TROPHIES=[
  ['mole30','🐹','Mole master','Score 30 in Mole Patch','سيد الخُلد','30 نقطة في حقل الخُلد'],
  ['fl10','🐝','High flyer','Score 10 in Flappy Bee','طيران عالٍ','10 نقاط في النحلة الطائرة'],
  ['share','📤','Show-off','Share a score','افتخر','شارك نتيجتك'],
+ ['sort10','🍯','Sweet sorter','Clear 10 levels in Nectar Sort','فارز ماهر','أنهِ 10 مراحل في فرز الرحيق'],
  ['blocks500','🧱','Block builder','Score 500 in Bloom Blocks','بنّاء ماهر','500 نقطة في مكعبات بلوم'],
  ['daily','📅','Daily gardener','Finish a daily challenge','بستاني يومي','أنجز تحدي اليوم'],
  ['streak3','🔥','On fire','Finish daily challenges 3 days in a row','مشتعل','أنجز تحدي اليوم 3 أيام متتالية']];
@@ -334,7 +343,8 @@ function renderDaily(){const c=todayChallenge(),gm=GAMES.find(g=>g.id===c[0]),do
 
 /* ---------- games ---------- */
 const GAMES=[
-{id:'blocks',icon:'🧱',bg:'#e7e0f6',label:'score',cat:'puzzle',isNew:true,make:blocks},
+{id:'sort',icon:'🍯',bg:'#fdecc8',label:'cleared',cat:'brain',isNew:true,make:sort},
+{id:'blocks',icon:'🧱',bg:'#e7e0f6',label:'score',cat:'puzzle',make:blocks},
 {id:'mole',icon:'🐹',bg:'#f3e2cf',label:'score',cat:'arcade',make:mole},
 {id:'four',icon:'🌺',bg:'#e2efe0',label:'wins',cat:'board',make:four},
 {id:'snake',icon:'🐍',bg:'#dff0d8',label:'score',cat:'arcade',make:snake},
@@ -486,6 +496,53 @@ function mole(st,api,sig){
  function reset(){clearInterval(tick);clearTimeout(spawnT);score=0;left=30;alive=true;state=Array(9).fill(null);api.score(0);holes.forEach((_,i)=>show(i));msg.textContent='⏱ '+left;
   tick=setInterval(()=>{if(document.hidden)return;left--;msg.textContent='⏱ '+left;if(left<=0)end()},1000);spawnT=setTimeout(spawn,400)}
  reset();return{restart:reset,stop(){alive=false;clearInterval(tick);clearTimeout(spawnT)}};
+}
+
+function sort(st,api,sig){
+ const CAP=4,COL=[['#f6a3b8','🌸'],['#f39563','🍊'],['#edd073','🌼'],['#8bc48f','🍀'],['#7fc3e0','💧'],['#b9a0e8','🍇'],['#e8796a','🍓'],['#6cc7b8','🫧']];
+ const{w,h}=stageSize(),msg=el('div','msg',st),box=el('div','nsort',st),ctr=el('div','mode',st);el('div','small',st,t('sorthint'));
+ const bu=el('button','',ctr,'↶ '+t('undo')),br=el('button','',ctr,'↻ '+t('retry'));
+ let lvl=1;try{lvl=Math.max(1,parseInt(localStorage.getItem('bg.sort'),10)||1)}catch(e){}
+ let tubes,start,sel=-1,hist=[],busy=false,timer;
+ const nColors=l=>Math.min(3+Math.floor((l-1)/2),8);
+ const top=tb=>tb[tb.length-1];
+ const runLen=tb=>{let n=0;for(let i=tb.length-1;i>=0&&tb[i]===top(tb);i--)n++;return n};
+ const canPour=(a,b)=>a.length>0&&b.length<CAP&&(!b.length||top(b)===top(a));
+ const full=tb=>tb.length===CAP&&tb.every(c=>c===tb[0]);
+ const solved=ts=>ts.every(tb=>!tb.length||full(tb));
+ function pour(ts,a,b){const n=Math.min(runLen(ts[a]),CAP-ts[b].length);for(let i=0;i<n;i++)ts[b].push(ts[a].pop());return n}
+ function solvable(ts0){const seen=new Set();let nodes=0;const key=ts=>ts.map(x=>x.join('')).sort().join('|');
+  const dfs=ts=>{if(solved(ts))return true;if(++nodes>40000)return false;const k=key(ts);if(seen.has(k))return false;seen.add(k);
+   for(let a=0;a<ts.length;a++){if(!ts[a].length||full(ts[a]))continue;
+    for(let b=0;b<ts.length;b++){if(a===b||!canPour(ts[a],ts[b]))continue;if(!ts[b].length&&runLen(ts[a])===ts[a].length)continue;
+     const c=ts.map(x=>x.slice());pour(c,a,b);if(dfs(c))return true}}return false};
+  return dfs(ts0.map(x=>x.slice()))}
+ function gen(l){const n=nColors(l);let ts;
+  for(let tries=0;tries<80;tries++){const deck=shuffle([...Array(n*CAP)].map((_,i)=>i%n));
+   ts=[...Array(n)].map((_,i)=>deck.slice(i*CAP,i*CAP+CAP)).concat([[],[]]);if(!solved(ts)&&solvable(ts))return ts}
+  return ts}
+ function render(){box.innerHTML='';const n=tubes.length,rows=n>6?2:1,per=Math.ceil(n/rows);
+  const tw=Math.floor(Math.max(30,Math.min(64*BIG(),(w-20)/per-12,((h-170)/rows-16)/3.1))),th=Math.round(tw*3.1);
+  box.style.gridTemplateColumns=`repeat(${per},${tw}px)`;
+  tubes.forEach((tb,i)=>{const b=el('button','tube'+(i===sel?' sel':'')+(full(tb)?' done':''),box);b.style.width=tw+'px';b.style.height=th+'px';
+   b.setAttribute('aria-label','jar '+(i+1));
+   tb.forEach(c=>{const sg=el('div','seg',b,COL[c][1]);sg.style.background=COL[c][0];sg.style.height=`calc((100% - 14px)/${CAP})`;sg.style.fontSize=Math.round(tw*.36)+'px'});
+   b.onclick=()=>tap(i)});
+  msg.textContent=t('level')+' '+lvl;bu.disabled=!hist.length}
+ function tap(i){if(busy)return;
+  if(sel<0){if(!tubes[i].length||full(tubes[i]))return;sel=i;api.sfx('tap');render();return}
+  if(sel===i){sel=-1;render();return}
+  if(canPour(tubes[sel],tubes[i])){hist.push(tubes.map(x=>x.slice()));pour(tubes,sel,i);sel=-1;api.sfx('flip');render();if(solved(tubes))win();return}
+  api.sfx('bad');if(tubes[i].length&&!full(tubes[i]))sel=i;render();box.children[i].classList.add('bad')}
+ function win(){busy=true;lvl++;try{localStorage.setItem('bg.sort',lvl)}catch(e){}
+  api._last=lvl-1;api.score(lvl-1);api.sfx('win');if(lvl-1>=10)api.trophy('sort10');api.toast(t('levelDone'));
+  timer=setTimeout(()=>{busy=false;newLevel()},1000)}
+ function newLevel(){tubes=gen(lvl);start=tubes.map(x=>x.slice());hist=[];sel=-1;render()}
+ function retry(){clearTimeout(timer);busy=false;tubes=start.map(x=>x.slice());hist=[];sel=-1;render()}
+ bu.onclick=()=>{if(busy||!hist.length)return;tubes=hist.pop();sel=-1;api.sfx('tap');render()};
+ br.onclick=retry;
+ api._last=lvl-1;api.score(lvl-1);newLevel();
+ return{restart:retry,stop:()=>clearTimeout(timer)};
 }
 
 function blocks(st,api,sig){

@@ -24,27 +24,28 @@ Bloom Games: Garden Arcade
 ### Subtitle (21/30)
 
 ```
-10 cosy games, no ads
+11 cosy games, no ads
 ```
 
-### Promotional text (166/170)
+### Promotional text (140/170)
 
 ```
-New: 🧱 Bloom Blocks, a block puzzle! Plus a daily challenge with a 🔥 streak and 15 trophies. Snake, 2048, Four in a Row, Minesweeper and more, all in one cosy garden.
+New: 🍯 Nectar Sort, a colour-sorting puzzle with endless levels, plus Bloom Blocks and 16 trophies. Snake, 2048 and more in one cosy garden.
 ```
 
-### Keywords (95/100 bytes)
+### Keywords (91/100 bytes)
 
 ```
-block puzzle,snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole,flappy,offline
+water sort,block puzzle,snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole
 ```
 
-### Description (1380/4000)
+### Description (1482/4000)
 
 ```
-Bloom Games is a cosy little arcade of 10 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
+Bloom Games is a cosy little arcade of 11 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
 
 THE GAMES
+🍯 Nectar Sort – pour the colours between jars until each jar holds one colour. New levels get harder.
 🧱 Bloom Blocks – drag pieces onto the board and fill rows and columns to clear them.
 🐹 Mole Patch – tap the hamsters before they hide. Stars give +3, but don't tap the bees!
 🌺 Four in a Row – drop flowers and get four in a row before the computer does.
@@ -62,7 +63,7 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
-• 15 trophies to collect
+• 16 trophies to collect
 • A daily challenge with a streak to keep
 • Share your score with friends
 • Games pause when you leave the app
@@ -81,30 +82,31 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 ألعاب بلوم: ألعاب الحديقة
 ```
 
-### Subtitle (26/30)
+### Subtitle (25/30)
 
 ```
-10 ألعاب لطيفة بلا إعلانات
+11 لعبة لطيفة بلا إعلانات
 ```
 
-### Promotional text (123/170)
+### Promotional text (139/170)
 
 ```
-جديد: 🧱 مكعبات بلوم! وتحدٍّ يومي مع 🔥 سلسلة أيام و15 كأسًا. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.
+جديد: 🍯 فرز الرحيق، لعبة فرز ألوان بمراحل لا تنتهي، ومكعبات بلوم و16 كأسًا. الثعبان و2048 وأربعة في صف وكاشف الألغام وغيرها في حديقة واحدة.
 ```
 
-### Keywords (100/100 bytes)
+### Keywords (96/100 bytes)
 
 ```
-مكعبات,ثعبان,2048,الغام,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب
+فرز,مكعبات,ثعبان,2048,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب
 ```
 
-### Description (1239/4000)
+### Description (1328/4000)
 
 ```
-ألعاب بلوم مجموعة لطيفة من 10 ألعاب بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
+ألعاب بلوم مجموعة لطيفة من 11 لعبة بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
 
 الألعاب
+🍯 فرز الرحيق – صُبّ الألوان بين الجرار حتى تحمل كل جرة لونًا واحدًا. المراحل تزداد صعوبة.
 🧱 مكعبات بلوم – اسحب القطع إلى اللوحة واملأ الصفوف والأعمدة لمسحها.
 🐹 حقل الخُلد – المس الهامستر قبل أن يختبئ. النجمة تعطيك 3 نقاط، لكن لا تلمس النحل!
 🌺 أربعة في صف – أسقط الزهور واجمع أربعًا في صف قبل الكمبيوتر.
@@ -122,7 +124,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
-• 15 كأسًا لتجمعها
+• 16 كأسًا لتجمعها
 • تحدٍّ يومي وسلسلة أيام تحافظ عليها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق
@@ -141,5 +143,5 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 ## Review notes (paste into App Review Information)
 
 ```
-Bloom Games is a collection of 9 small games built into the app that work offline (no account or login needed). The tenth tile, Bloom Merge, opens our separate web game and needs internet. The app collects no data and has no ads or purchases.
+Bloom Games is a collection of 10 small games built into the app that work offline (no account or login needed). The eleventh tile, Bloom Merge, opens our separate web game and needs internet. The app collects no data and has no ads or purchases.
 ```

@@ -1,11 +1,12 @@
 # Bloom Games 🌸
 
-A small game store with 10 garden-themed games.
+A small game store with 11 garden-themed games.
 
 **Play now:** https://engkhkh.github.io/bloom-games/ The same code runs on the web, Android, iPhone/iPad and Windows.
 
 | Game | Type | Score |
 |---|---|---|
+| 🍯 Nectar Sort | Brain (colour sort, endless levels) | Levels cleared |
 | 🧱 Bloom Blocks | Puzzle (8×8 block puzzle) | Points |
 | 🐹 Mole Patch | Arcade (30 s) | Points |
 | 🌺 Four in a Row | Board (vs computer) | Wins |
@@ -17,7 +18,7 @@ A small game store with 10 garden-themed games.
 | 🐝 Flappy Bee | Arcade | Gaps passed |
 | 🌷 Bloom Merge | Puzzle (opens the live site) | – |
 
-English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters, 15 trophies, a daily challenge with streaks. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
+English and Arabic (right-to-left), touch + keyboard, sound and vibration, light/dark theme, category filters, 16 trophies, a daily challenge with streaks. Games pause when the app is in the background. The web version works offline. No ads, no accounts, no data collection. Best scores and settings are saved on the device.
 
 ## Folders
 

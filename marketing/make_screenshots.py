@@ -8,13 +8,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = 'file://' + os.path.join(ROOT, '..', 'web', 'index.html')
 
 # Trophies shown as unlocked on the trophies shot, to show what earning them looks like
-DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share', 'daily', 'blocks500']
+DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share', 'daily', 'blocks500', 'sort10']
 
 SETS = {
     # folder, viewport, scale, shots
-    'play':   ('screenshots', (540, 960), 2, ['store', 'blocks', 'mole', 'four', 'g2048', 'fl', 'store-ar-dark', 'mem-ar']),
-    'iphone': ('app-store',   (440, 956), 3, ['store', 'blocks', 'mole', 'four', 'trophies', 'fl']),
-    'ipad':   ('app-store',   (1032, 1376), 2, ['store', 'blocks', 'four', 'trophies']),
+    'play':   ('screenshots', (540, 960), 2, ['store', 'sort', 'blocks', 'mole', 'four', 'g2048', 'store-ar-dark', 'mem-ar']),
+    'iphone': ('app-store',   (440, 956), 3, ['store', 'sort', 'blocks', 'four', 'trophies', 'fl']),
+    'ipad':   ('app-store',   (1032, 1376), 2, ['store', 'sort', 'blocks', 'trophies']),
 }
 
 
@@ -39,6 +39,8 @@ async def shot(browser, vp, scale, name, path):
     if game == 'trophies':
         await pg.click('#tro')
     elif game != 'store':
+        if game == 'sort':
+            await pg.evaluate("localStorage.setItem('bg.sort','7')")  # a level with 6 colours looks richer
         await pg.evaluate(f"open('{game}')")
         await pg.wait_for_timeout(500)
     if game == 'mole':
@@ -69,6 +71,8 @@ async def shot(browser, vp, scale, name, path):
                 break
             if await pg.locator('.ov').count():
                 break
+    elif game == 'sort':
+        await pg.locator('.tube').nth(0).click()  # show a jar picked up
     elif game == 'ms':
         await (await pg.query_selector_all('.ms button'))[40].click()
     elif game == 'fl':

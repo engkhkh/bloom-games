@@ -1,8 +1,8 @@
 {
   "name": "bloom-games",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
-  "description": "Bloom Games – a small store of 10 garden games for Android, iPhone, web and Windows",
+  "description": "Bloom Games – a small store of 11 garden games for Android, iPhone, web and Windows",
   "scripts": {
     "sync": "cap sync",
     "icons": "capacitor-assets generate --android --ios --iconBackgroundColor '#f6f1e7' --splashBackgroundColor '#f6f1e7'",
