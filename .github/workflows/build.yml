@@ -43,7 +43,7 @@ jobs:
             echo "$KS" | base64 -d > $RUNNER_TEMP/release.jks
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> $GITHUB_ENV
           fi
-      - name: Build debug APK + release AAB
+      - name: Build debug APK, signed release APK and Play AAB
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
@@ -52,10 +52,20 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug bundleRelease
+          ./gradlew assembleDebug assembleRelease bundleRelease
           mkdir -p ../dist
           cp app/build/outputs/apk/debug/app-debug.apk ../dist/bloom-games-debug.apk
           cp app/build/outputs/bundle/release/app-release.aab ../dist/bloom-games-play.aab
+          # The release APK is only installable when it is signed (secrets set)
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk ../dist/bloom-games.apk
+          fi
+      - name: Check the signatures
+        if: env.ANDROID_KEYSTORE_PATH != ''
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          echo "== bloom-games.apk =="; $BT/apksigner verify --print-certs dist/bloom-games.apk | grep -E "Signer #1 certificate DN|SHA-256"
+          echo "== bloom-games-play.aab =="; jarsigner -verify -certs dist/bloom-games-play.aab | grep -E "jar verified|CN=" | sort -u | head -3
       - uses: actions/upload-artifact@v4
         with: { name: bloom-games-android, path: dist/* }
 
@@ -105,12 +115,29 @@ jobs:
             dist/BloomGames-portable.zip
             dist/BloomGames-netframework48.zip
 
+  # Every push to main (and every v* tag) updates a GitHub Release named after the version,
+  # so the newest files are always at https://github.com/engkhkh/bloom-games/releases/latest
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     needs: [android, windows, ios]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: echo "v=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
       - uses: actions/download-artifact@v4
         with: { path: out, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
-        with: { files: out/* }
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: Bloom Games ${{ steps.ver.outputs.v }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          overwrite_files: true
+          body: |
+            - **bloom-games.apk** – install on Android phones (signed)
+            - **bloom-games-play.aab** – upload to Google Play Console
+            - **BloomGames-Setup.exe** – Windows installer (.NET 8)
+            - BloomGames-portable.zip / BloomGames-netframework48.zip – Windows without installing
+            - bloom-games-debug.apk – test build
+          files: out/*

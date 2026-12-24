@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.1 – 24 Dec 2026
+- Android builds are now signed with the Bloom Games key, ready for Google Play.
+- New signed, installable `bloom-games.apk`.
+- Every build now updates a GitHub Release, so the newest APK, Play bundle and Windows installer are always at https://github.com/engkhkh/bloom-games/releases/latest.
+- `scripts/setup-play-signing.ps1` sets up the signing secrets.
+
 ## 1.4.0 – 23 Dec 2026
 - 🧱 New game, Bloom Blocks: drag pieces (or tap a piece, then a square) onto an 8×8 board; fill rows and columns to clear them. Clearing more than one line at once scores extra.
 - New trophy: Block builder (500 in Bloom Blocks). 15 trophies in total; Garden tour now asks for all 9 games.

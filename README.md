@@ -51,7 +51,8 @@ After changing anything in `web/`, run `npx cap sync` so the phone projects get 
 | ios | Simulator build, to check that it compiles |
 | windows | `BloomGames-Setup.exe`, `BloomGames-portable.zip` (.NET 8), `BloomGames-netframework48.zip` |
 
-Push a tag such as `v1.0.0` to get a GitHub Release with all files.
+Every push to main updates the GitHub Release for the current version, so the newest files are always at
+https://github.com/engkhkh/bloom-games/releases/latest (bloom-games.apk, bloom-games-play.aab, BloomGames-Setup.exe).
 
 ## Publish on Google Play
 
