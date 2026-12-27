@@ -8,12 +8,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PAGE = 'file://' + os.path.join(ROOT, '..', 'web', 'index.html')
 
 # Trophies shown as unlocked on the trophies shot, to show what earning them looks like
-DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share', 'daily', 'blocks500', 'sort10']
+DEMO_TROPHIES = ['first', 'all', 'snake20', 'ttt', 'four', 'ms', 'mole30', 'share', 'daily', 'blocks500', 'sort10', 'dance10']
 
 SETS = {
     # folder, viewport, scale, shots
-    'play':   ('screenshots', (540, 960), 2, ['store', 'sort', 'blocks', 'mole', 'four', 'g2048', 'store-ar-dark', 'mem-ar']),
-    'iphone': ('app-store',   (440, 956), 3, ['store', 'sort', 'blocks', 'four', 'trophies', 'fl']),
+    'play':   ('screenshots', (540, 960), 2, ['store', 'sort', 'blocks', 'dance', 'mole', 'four', 'store-ar-dark', 'mem-ar']),
+    'iphone': ('app-store',   (440, 956), 3, ['store', 'sort', 'blocks', 'dance', 'trophies', 'four']),
     'ipad':   ('app-store',   (1032, 1376), 2, ['store', 'sort', 'blocks', 'trophies']),
 }
 
@@ -71,6 +71,14 @@ async def shot(browser, vp, scale, name, path):
                 break
             if await pg.locator('.ov').count():
                 break
+    elif game == 'dance':
+        # wait for the first flower to light up during "Watch…"
+        await pg.evaluate("document.getElementById('toast').style.display='none'")
+        await pg.wait_for_selector('.dance button.lit', timeout=5000)
+        await pg.wait_for_timeout(60)
+        await pg.screenshot(path=path)
+        await pg.close()
+        return
     elif game == 'sort':
         await pg.locator('.tube').nth(0).click()  # show a jar picked up
     elif game == 'ms':

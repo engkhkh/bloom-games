@@ -1,10 +1,11 @@
 F={
 'en':{
-'title':'Bloom Games: 11 Garden Games',
+'title':'Bloom Games: 12 Garden Games',
 'short':'Colour sort, block puzzle, Snake, 2048 and more. Free, no ads, works offline.',
-'full':"""Bloom Games is a cosy little arcade of 11 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
+'full':"""Bloom Games is a cosy little arcade of 12 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
 
 THE GAMES
+🎵 Bee Dance – watch the flowers light up and play the tune back. Each round adds a step.
 🍯 Nectar Sort – pour the colours between jars until each jar holds one colour. New levels get harder.
 🧱 Bloom Blocks – drag pieces onto the board and fill rows and columns to clear them.
 🐹 Mole Patch – tap the hamsters before they hide. Stars give +3, but don't tap the bees!
@@ -23,7 +24,7 @@ MADE FOR EVERYONE
 • Sound effects and vibration you can turn off
 • Light and dark theme
 • Your best score for every game, saved on your phone
-• 16 trophies to collect
+• 17 trophies to collect
 • A daily challenge with a streak to keep
 • Share your score with friends
 • Games pause when you leave the app
@@ -35,9 +36,10 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows."""},
 'ar':{
 'title':'ألعاب بلوم: ألعاب الحديقة',
 'short':'فرز الألوان والمكعبات والثعبان و2048. مجانية بلا إعلانات وتعمل بلا إنترنت.',
-'full':"""ألعاب بلوم مجموعة لطيفة من 11 لعبة بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
+'full':"""ألعاب بلوم مجموعة لطيفة من 12 لعبة بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
 
 الألعاب
+🎵 رقصة النحلة – راقب الزهور وهي تضيء وأعد اللحن. كل جولة تضيف خطوة.
 🍯 فرز الرحيق – صُبّ الألوان بين الجرار حتى تحمل كل جرة لونًا واحدًا. المراحل تزداد صعوبة.
 🧱 مكعبات بلوم – اسحب القطع إلى اللوحة واملأ الصفوف والأعمدة لمسحها.
 🐹 حقل الخُلد – المس الهامستر قبل أن يختبئ. النجمة تعطيك 3 نقاط، لكن لا تلمس النحل!
@@ -56,7 +58,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows."""},
 • مؤثرات صوتية واهتزاز يمكنك إيقافها
 • مظهر فاتح وداكن
 • أفضل نتيجة لكل لعبة محفوظة على جهازك
-• 16 كأسًا لتجمعها
+• 17 كأسًا لتجمعها
 • تحدٍّ يومي وسلسلة أيام تحافظ عليها
 • شارك نتيجتك مع أصدقائك
 • تتوقف اللعبة مؤقتًا عند الخروج من التطبيق

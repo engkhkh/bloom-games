@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 – 27 Dec 2026
+- 🎵 New game, Bee Dance: watch the flowers light up (each plays its own note) and tap them back in the same order. Every round adds a step and gets a little faster.
+- New trophy: Dance captain (repeat a 10-step dance). 17 trophies in total; Garden tour now asks for all 11 games.
+- Bee Dance joins the daily challenges.
+- Store kits updated for 12 games.
+
 ## 1.5.0 – 24 Dec 2026
 - 🍯 New game, Nectar Sort: tap a jar, then another, to pour; sort every colour into its own jar. Levels get harder (3 to 8 colours), every level is checked to be solvable, and your level is saved. Undo and Restart buttons.
 - New trophy: Sweet sorter (clear 10 levels). 16 trophies in total; Garden tour now asks for all 10 games.
