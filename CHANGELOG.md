@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1 – 27 Dec 2026
+- Bloom Merge card and store listings now say 100 levels (World 10 River Valley is out).
+
 ## 1.6.0 – 27 Dec 2026
 - 🎵 New game, Bee Dance: watch the flowers light up (each plays its own note) and tap them back in the same order. Every round adds a step and gets a little faster.
 - New trophy: Dance captain (repeat a 10-step dance). 17 trophies in total; Garden tour now asks for all 11 games.

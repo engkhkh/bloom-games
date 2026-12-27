@@ -39,7 +39,7 @@ New: 🎵 Bee Dance, a memory tune game, and 🍯 Nectar Sort, a colour-sorting 
 water sort,block puzzle,snake,2048,minesweeper,connect four,tic tac toe,memory,whack a mole
 ```
 
-### Description (1571/4000)
+### Description (1572/4000)
 
 ```
 Bloom Games is a cosy little arcade of 12 garden-themed games in one app. No ads, no accounts, no in-app purchases, and most games work without internet.
@@ -56,7 +56,7 @@ THE GAMES
 🌻 Bee Tac Toe – classic tic-tac-toe against a clever (but beatable) flower.
 🕳️ Mole Sweeper – a gentle Minesweeper: dig safe squares and flag the moles.
 🐝 Flappy Bee – tap to fly the bee between the flower stems.
-🌷 Bloom Merge – our garden puzzle with 90 levels (needs internet).
+🌷 Bloom Merge – our garden puzzle with 100 levels (needs internet).
 
 MADE FOR EVERYONE
 • English and Arabic
@@ -101,7 +101,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 فرز,مكعبات,ثعبان,2048,اكس او,ذاكرة,خلد,نحلة,اطفال,العاب
 ```
 
-### Description (1396/4000)
+### Description (1397/4000)
 
 ```
 ألعاب بلوم مجموعة لطيفة من 12 لعبة بطابع الحديقة في تطبيق واحد. بلا إعلانات ولا حسابات ولا مشتريات داخل التطبيق، ومعظم الألعاب تعمل بدون إنترنت.
@@ -118,7 +118,7 @@ Also on the web at engkhkh.github.io/bloom-games and for Windows.
 🌻 إكس أو النحلة – لعبة إكس أو ضد زهرة ذكية يمكنك هزيمتها.
 🕳️ كاشف الخُلد – كاشف ألغام هادئ: احفر المربعات الآمنة وضع علَمًا على الخُلد.
 🐝 النحلة الطائرة – المس الشاشة لتطير النحلة بين سيقان الزهور.
-🌷 حديقة الدمج – لعبة ألغاز الحديقة مع 90 مرحلة (تحتاج إنترنت).
+🌷 حديقة الدمج – لعبة ألغاز الحديقة مع 100 مرحلة (تحتاج إنترنت).
 
 مناسبة للجميع
 • العربية والإنجليزية
